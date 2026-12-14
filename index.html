@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL-LEADER IELTS Placement Test</title>
+<meta name="description" content="EL-LEADER IELTS placement test: grammar, reading, listening, writing and speaking with automatic AI assessment.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--t:#0b8a8f;--td:#065a61;--o:#e95e10;--ol:#ffb067;--bg:#f2f9f9;--ink:#163a3d;--mut:#5d7a7c;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+body:before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(11,138,143,.10) 1.4px,transparent 1.6px);background-size:22px 22px;pointer-events:none;z-index:-1}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.12;margin:0}
+.orb{position:fixed;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 30% 25%,#fff3e6,#ffc58f 12%,#f5873a 42%,#d4520b 72%,#8a3305);box-shadow:inset -14px -20px 34px rgba(110,35,0,.4),0 24px 40px rgba(0,0,0,.18)}
+.orb.t{background:radial-gradient(circle at 30% 25%,#effffd,#a8f2ec 12%,#2ec4c0 42%,#0e8f93 72%,#04484d);box-shadow:inset -14px -20px 34px rgba(0,50,55,.45),0 24px 40px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.report{max-width:980px;margin:auto;background:#fff;border-radius:26px;padding:22px;box-shadow:0 10px 0 #cfe6e4,0 24px 50px rgba(7,90,98,.18);border:2px solid #d6ebe9;position:relative;overflow:hidden}
+.report:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(233,94,16,.18),transparent 70%)}
+.report:after{content:"";position:absolute;left:-70px;bottom:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(11,138,143,.16),transparent 70%)}
+.rh{display:flex;align-items:center;gap:16px;border-bottom:2px dashed #d6ebe9;padding-bottom:12px;margin-bottom:14px}
+.rh img{height:58px}.rh h2{margin:2px 0;color:var(--td);font-size:26px}.rh p{margin:0;color:var(--mut);font-size:13.5px}
+.rtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.rtop .ring{width:170px;height:170px;margin:0}.rtop .ring div{width:126px;height:126px}.rtop .ring b{font-size:44px}
+
+.skills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px;position:relative;z-index:1}
+.sk{border-radius:18px;padding:13px 14px;background:linear-gradient(170deg,#f6fcfb,#eaf6f5);border:2px solid #d6ebe9;box-shadow:0 4px 0 #cfe6e4}
+.sk.ai{background:linear-gradient(170deg,#fffaf5,#fff0e3);border-color:#f6d0b0;box-shadow:0 4px 0 #f1c8a4}
+.sk.pend{border-style:dashed}
+.skills .sk{grid-column:span 2}.skills .sk:nth-child(n+4){grid-column:span 3}
+@media(max-width:760px){.report{padding:14px}.rh img{height:40px}.rh h2{font-size:21px}.rh{gap:10px;padding-bottom:8px;margin-bottom:10px}
+.rtop{grid-template-columns:auto minmax(0,1fr)!important;gap:10px}.rtop .ring{width:112px;height:112px;margin:0!important}.rtop .ring div{width:84px;height:84px}.rtop .ring b{font-size:30px}.rtop .ring span{font-size:9px}
+.rtop .badges{gap:6px;margin:0}.rtop .bd{padding:6px 4px;border-radius:12px}.rtop .bd small{font-size:9px}.rtop .bd b{font-size:20px!important}.rtop .rec{padding:8px 10px;font-size:12.5px;border-radius:12px}
+.skills{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.skills .sk{grid-column:span 1;padding:8px 7px;border-radius:13px}.skills .sk:nth-child(n+4){grid-column:1/-1;padding:10px 11px}
+.skills .sk:nth-child(-n+3) p,.skills .sk:nth-child(-n+3) .lvm{display:none}.skills .sk:nth-child(-n+3) .skh{flex-direction:column;align-items:flex-start;gap:3px}.skills .sk:nth-child(-n+3) .skh b{font-size:12px}
+.skills .sk:nth-child(-n+3) .skn{flex-direction:column;align-items:flex-start;gap:2px}.skills .sk:nth-child(-n+3) .skn strong{font-size:22px}.skills .sk:nth-child(-n+3) .skn em{font-size:10.5px}
+.sk.ai .skn strong{font-size:24px}.sk p{font-size:12.5px;margin-top:6px}.crit{margin-top:6px}.crit b{font-size:14px}.foot{font-size:11px;margin-top:8px}}
+.skh{display:flex;justify-content:space-between;align-items:center}.skh b{color:var(--td);font-size:15.5px}
+.skc{font-weight:800;color:#fff;background:linear-gradient(160deg,#3fc1b8,var(--t));border-radius:10px;padding:2px 10px;font-size:14px}
+.sk.ai .skc{background:linear-gradient(160deg,#ffae73,var(--o))}
+.skn{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0}.skn strong{font-size:30px;color:var(--td);line-height:1}.skn strong small{font-size:14px;color:var(--mut)}
+.skn em{font-style:normal;font-weight:700;color:var(--o);font-size:13px}
+.sk .tr{height:10px;border-radius:8px;background:#d7ecea;overflow:hidden}.sk .tr i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#3fc1b8,var(--t))}
+.sk p{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.lvm{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.lvm span{font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 7px;background:#fff;border:1.5px solid #d6ebe9;color:var(--mut)}.lvm span.p{border-color:#0a8a66;color:#0a8a66;background:#e3f7ef}
+.crit{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.crit span{text-align:center;font-size:11px;color:var(--mut);background:#fff;border-radius:9px;padding:4px 2px;border:1.5px solid #f6d0b0}.crit b{display:block;font-size:16px;color:var(--td)}
+.btn.sm{padding:8px 14px;font-size:14px;margin-top:8px}
+.rp header{display:none}.rp main,.rp #app{padding-top:6px}
+.foot{font-size:12.5px;color:var(--mut);text-align:center;margin:14px 0 0;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="orb" style="width:240px;height:240px;right:-80px;top:120px"></div>
+<div class="orb t" style="width:180px;height:180px;left:-70px;bottom:40px"></div>
+
+<style>
+header{background:linear-gradient(115deg,#15a6a6,#0b7f84 50%,#05505a);color:#fff;box-shadow:0 5px 0 var(--o),0 14px 28px rgba(0,0,0,.18);position:sticky;top:0;z-index:20}
+.hw{max-width:1100px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lg{background:#fff;border-radius:14px;padding:5px 10px;box-shadow:0 4px 0 #9fcfcc,0 10px 18px rgba(0,0,0,.25)}
+.lg img{height:40px;display:block}
+.ht{flex:1}.ht b{display:block;font-size:17px}.ht span{font-size:12.5px;color:#ffd2ad;font-weight:600}
+.tm{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:6px 14px;font-weight:700;font-size:18px;min-width:96px;text-align:center}
+.tm.low{background:var(--o);border-color:#ffc28f}
+.steps{max-width:1100px;margin:auto;padding:0 18px 10px;display:flex;gap:6px}
+.steps i{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.22)}
+.steps i.on{background:var(--ol)}.steps i.done{background:#fff}
+</style>
+<header><div class="hw"><div class="lg"><img alt="EL-LEADER Training Academy" src="data:image/webp;base64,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"></div>
+<div class="ht"><b>IELTS Placement Test</b><span id="sub">Mostafa Abd El-Aal &middot; IELTS || CELPIP || PTE Trainer</span></div><div class="tm" id="tm" hidden>--:--</div></div>
+<div class="steps" id="steps"></div></header>
+
+<style>
+main{max-width:1100px;margin:auto;padding:22px 18px 80px;position:relative}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 5px 0 #cfe6e4,0 18px 34px rgba(7,90,98,.12)}
+.card.o{box-shadow:0 5px 0 #f6d6bd,0 18px 34px rgba(160,70,10,.12)}
+.kick{display:inline-block;background:linear-gradient(180deg,var(--ol),var(--o) 55%,#c64a0a);color:#fff;font-weight:700;font-size:12px;padding:4px 12px;border-radius:20px;box-shadow:0 3px 0 #8a3305}
+.big{font-size:clamp(30px,5vw,46px);font-weight:800;color:var(--td);margin:12px 0 8px}
+.big em{font-style:normal;color:var(--o)}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.btn{border:0;border-radius:16px;padding:13px 26px;min-height:48px;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(180deg,#ffa159,var(--o) 55%,#c64a0a);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 5px 0 #8a3305,0 12px 20px rgba(160,70,10,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a3305}
+.btn.t{background:linear-gradient(180deg,#2ec4c0,var(--t) 55%,var(--td));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #033a3f,0 12px 20px rgba(7,90,98,.28)}
+.btn.g{background:#fff;color:var(--td);box-shadow:0 4px 0 #cfe6e4,0 10px 18px rgba(7,90,98,.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.op:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ol);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.fact{border-radius:18px;padding:14px 16px;color:#fff;background:linear-gradient(160deg,#3fc1b8,var(--t) 55%,#04474d);box-shadow:0 5px 0 #033a3f,0 12px 20px rgba(7,90,98,.22)}
+.fact:nth-child(even){background:linear-gradient(160deg,#ffae73,var(--o) 55%,#8a3305);box-shadow:0 5px 0 #5e2303,0 12px 20px rgba(160,70,10,.22)}
+.fact b{display:block;font-size:26px;font-weight:800}.fact span{font-size:13px;opacity:.92}
+label.f{display:block;font-weight:600;font-size:14px;color:var(--td);margin:12px 0 5px}
+input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid #cfe6e4;background:#fbfefe}
+ul.ru{padding-left:20px;margin:8px 0}ul.ru li{margin:4px 0}
+.note{background:#fff7ef;border:1.5px solid #f6d0b0;border-radius:16px;padding:12px 16px;color:#6a3a14;font-size:14.5px}
+</style>
+<main id="app"></main>
+
+<style>
+.qh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qh h2{font-size:clamp(24px,3.4vw,32px);color:var(--td);font-weight:800}
+.qh p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.q{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 4px 0 #d3e8e7,0 10px 20px rgba(7,90,98,.1)}
+.q .n{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;margin-right:8px;background:radial-gradient(circle at 30% 25%,#a8f2ec,#2ec4c0 40%,#0e8f93 75%,#05585d);box-shadow:0 3px 0 #04494d;flex:none}
+.q .st{font-weight:600;display:flex;align-items:flex-start;gap:4px;margin-bottom:10px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.op{border:2px solid #d6ebe9;background:#fbfefe;border-radius:14px;padding:10px 14px;min-height:46px;text-align:left;font-size:15.5px;color:var(--ink)}
+.op:hover{border-color:#9fd6d2}
+.op.sel{border-color:var(--o);background:#fff2e7;color:#8a3305;font-weight:700;box-shadow:0 3px 0 #f0b98f}
+.fr div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fr input.gap{width:min(100%,220px);font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid #cfe6e4;background:#fbfefe}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.text{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 4px 0 #d3e8e7,0 10px 20px rgba(7,90,98,.1);position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto}
+.text h3{color:var(--o);font-size:19px;margin-bottom:6px}.text p{margin:8px 0;font-size:15.5px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.pg{font-weight:700;color:var(--mut);align-self:center}
+</style>
+
+<style>
+.player{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#0b7f84,#05505a);color:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 5px 0 #033a3f,0 14px 24px rgba(7,90,98,.25);margin-bottom:16px}
+.pb{width:64px;height:64px;border-radius:50%;border:0;color:#fff;font-size:24px;background:radial-gradient(circle at 30% 25%,#ffd1a3,#f5873a 42%,#c64a0a 80%);box-shadow:inset -5px -7px 12px rgba(110,35,0,.4),0 5px 0 #7d2c03,0 10px 16px rgba(0,0,0,.3);flex:none}
+.pb:disabled{filter:grayscale(.7);opacity:.6;cursor:default}
+.pi{flex:1}.pi b{display:block;font-size:16px}.pi span{font-size:13.5px;color:#cdeeed}
+.wave{display:flex;gap:4px;align-items:center;height:30px}
+.wave i{width:5px;border-radius:4px;background:var(--ol);height:6px}
+.playing .wave i{animation:w 1s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+@keyframes w{50%{height:28px}}
+.vs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.vs select{font:inherit;font-size:14px;border-radius:10px;padding:5px 8px;max-width:240px}
+.form{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 4px 0 #d3e8e7,0 10px 20px rgba(7,90,98,.1);margin-bottom:14px}
+.form h3{color:var(--td);font-size:18px;margin-bottom:8px}
+.fr{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #d6ebe9}
+.fr b{font-size:14.5px;color:var(--mut);font-weight:600}
+textarea{width:100%;min-height:260px;font:inherit;font-size:16px;line-height:1.6;padding:14px 16px;border-radius:16px;border:2px solid #cfe6e4;background:#fbfefe;resize:vertical}
+.wc{font-weight:700;color:var(--td)}.wc.ok{color:#0a8a66}
+</style>
+
+<style>
+.res-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px}
+@media(max-width:820px){.res-top{grid-template-columns:minmax(0,1fr)}}
+.ring{width:210px;height:210px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 0 #b8dcd9,0 18px 30px rgba(7,90,98,.25)}
+.ring div{width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eef8f7);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:52px;font-weight:800;color:var(--td);line-height:1}.ring span{font-size:12px;font-weight:700;color:var(--o)}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.bd{border-radius:18px;padding:12px 14px;text-align:center;color:#fff;background:linear-gradient(160deg,#ffae73,var(--o) 55%,#8a3305);box-shadow:0 5px 0 #5e2303}
+.bd.t{background:linear-gradient(160deg,#3fc1b8,var(--t) 55%,#04474d);box-shadow:0 5px 0 #033a3f}
+.bd small{display:block;font-size:11.5px;font-weight:700;opacity:.9}.bd b{font-size:28px;font-weight:800}
+.bar{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 56px;gap:10px;align-items:center;margin:10px 0}
+.bar b{font-size:14.5px;color:var(--td)}.bar span{font-weight:800;color:var(--o);text-align:right}
+.tr{height:14px;border-radius:9px;background:#e1efee;overflow:hidden}.tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2ec4c0,var(--t))}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.lv div{border-radius:14px;padding:10px;text-align:center;background:#f3fafa;border:2px solid #d6ebe9}
+.lv div.p{border-color:#0a8a66;background:#e3f7ef}.lv b{display:block;font-size:18px;color:var(--td)}.lv small{font-size:12px;color:var(--mut)}
+.rec{margin-top:16px;border-radius:18px;padding:16px 18px;background:linear-gradient(120deg,#fff4ea,#ffe7d2);border:1.5px solid #f6d0b0}
+.rec b{color:#b9470a}
+</style>
+
+<style>
+.secure #app{-webkit-user-select:none;user-select:none}
+.veil{position:fixed;inset:0;z-index:50;background:rgba(5,60,66,.94);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+.veil.on{display:flex}.veil b{display:block;font-size:24px;margin-bottom:8px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:15;display:none;background-repeat:repeat;opacity:.07}
+.secure .wm{display:block}
+</style>
+<div class="wm" id="wm"></div>
+<div class="veil" id="veil"><div><b>Test paused</b>Screenshots and leaving the test window are not allowed.<br>Your answers are saved.<br><br><button class="btn" id="unveil">Return to the test</button></div></div>
+
+<script>
+{
+const KEY = 'elleader_placement_v1';
+const LV = ['A2','B1','B2','C1'];
+const UOE = [
+ ['She ___ to work by bus every day.',['go','goes','going','is go'],1,0],
+ ['How ___ money do you have with you?',['many','lot','much','few'],2,0],
+ ['I ___ my keys yesterday, so I couldn&rsquo;t get in.',['lose','lost','losed','have lost'],1,0],
+ ['This is the ___ film I have ever seen.',['good','better','most good','best'],3,0],
+ ['There aren&rsquo;t ___ eggs left in the fridge.',['any','some','much','a'],0,0],
+ ['If it rains tomorrow, we ___ at home.',['stay','would stay','will stay','stayed'],2,1],
+ ['I&rsquo;ve lived in this city ___ 2019.',['for','since','from','during'],1,1],
+ ['She&rsquo;s very interested ___ learning Spanish.',['in','on','at','for'],0,1],
+ ['You ___ wear a uniform. It&rsquo;s optional.',['mustn&rsquo;t','can&rsquo;t','shouldn&rsquo;t','don&rsquo;t have to'],3,1],
+ ['The book ___ by millions of people around the world.',['has read','has been read','is reading','read'],1,1],
+ ['By the time we arrived, the film ___.',['started','has started','had already started','was starting'],2,2],
+ ['I wish I ___ more free time to study.',['had','have','will have','would have'],0,2],
+ ['The government should take ___ to reduce air pollution.',['actions to do','steps on','plans','measures'],3,2],
+ ['___ feeling tired, she finished the report on time.',['Although','Despite','However','Even'],1,2],
+ ['The new law had a significant impact ___ small businesses.',['in','at','on','to'],2,2],
+ ['Not only ___ late, but he also forgot the documents.',['did he arrive','he arrived','he did arrive','arrived he'],0,3],
+ ['Had I known about the problem, I ___ it earlier.',['would fix','fixed','had fixed','would have fixed'],3,3],
+ ['The results were ___ with those of previous studies.',['coherent','consistent','constant','compatible to'],1,3],
+ ['Her argument was so ___ that nobody could disagree with it.',['compulsive','competing','compelling','complying'],2,3],
+ ['The fall in sales can be ___ to the rise in prices.',['attributed','contributed','blamed','caused'],0,3]
+];
+const TXT_A = {t:'Text A &middot; Gardens in the City',p:['In recent years, many cities around the world have started to turn empty spaces into community gardens. These gardens are usually managed by local residents, who grow vegetables, fruit and flowers together.','Supporters say the gardens help people to eat more healthily and to get to know their neighbours. In some cities, schools use the gardens to teach children where their food comes from.','However, finding suitable land is not always easy, as building companies often want the same spaces for new homes. To solve this, some local councils now offer free land to groups who agree to look after it for at least five years.']};
+const TXT_B = {t:'Text B &middot; Sleep and Memory',p:['Scientists have long known that sleep plays a part in learning, but recent research suggests that its role is far more active than previously thought. During deep sleep, the brain appears to replay experiences from the day, strengthening the connections between the neurons that store new information.','In one study, students who slept after learning a list of unfamiliar words remembered significantly more of them the next morning than students who stayed awake for the same period. Interestingly, the benefit was greatest for the words that students had found most difficult. Researchers believe the sleeping brain prioritises memories that it judges to be important or fragile.','These findings have led some educators to question the value of late-night revision before exams, arguing that a full night&rsquo;s sleep may be a more effective use of a student&rsquo;s time.']};
+const TFNG = ['TRUE','FALSE','NOT GIVEN'];
+const READ = [
+ {x:'A',s:'Community gardens are usually run by people who live nearby.',o:TFNG,a:0},
+ {x:'A',s:'Most community gardens only grow flowers.',o:TFNG,a:1},
+ {x:'A',s:'Community gardens have reduced crime in several cities.',o:TFNG,a:2},
+ {x:'A',s:'Some councils give land to groups that promise to care for it for a minimum period.',o:TFNG,a:0},
+ {x:'B',s:'According to recent research, sleep&hellip;',o:['simply allows the brain to rest.','plays an active role in storing new information.','replaces the need for revision.','mainly affects physical health.'],a:1},
+ {x:'B',s:'Students who slept after learning the words&hellip;',o:['learned the words more quickly.','found the words easier to pronounce.','remembered more words the next morning.','studied for a longer period.'],a:2},
+ {x:'B',s:'The benefit of sleep was greatest for words that were&hellip;',o:['learned in the morning.','the most difficult.','the shortest.','already familiar.'],a:1},
+ {x:'B',s:'Some educators now believe that&hellip;',o:['exams should take place in the morning.','students need less sleep before exams.','sleep may be better than late-night revision.','revision should always be done alone.'],a:2}
+];
+const L1 = [
+ {s:'N',t:'Part one. You will hear a woman phoning a language school about an English course.',r:.95,p:1,g:700},
+ {s:'B',t:'Good morning, Westbridge Language School. Tom speaking. How can I help?',r:1,p:1.05,g:350},
+ {s:'A',t:'Oh, hi! I&rsquo;m calling about your English courses. I&rsquo;d like to book a place, if that&rsquo;s possible?',r:1.02,p:1.12,g:350},
+ {s:'B',t:'Of course. Could I take your surname first?',r:1,p:1,g:300},
+ {s:'A',t:'Yes, it&rsquo;s Kemp. K, E, M, P.',r:.85,p:1.05,g:400},
+ {s:'B',t:'Lovely, thanks. And which course are you interested in? We&rsquo;ve got a morning course and an evening course.',r:1,p:1.02,g:300},
+ {s:'A',t:'Hmm, well, I work during the day, so the morning one&rsquo;s no good for me, really. The evening course, please.',r:1,p:1.08,g:350},
+ {s:'B',t:'Right. The evening course. Now, the next one starts on the seventh of March. Oh, sorry, no, my mistake. That one&rsquo;s full. The next one starts on the fourteenth of March.',r:1,p:1,g:350},
+ {s:'A',t:'The fourteenth. Perfect, that works.',r:1,p:1.12,g:300},
+ {s:'B',t:'Great. And classes are on Mondays and Thursdays.',r:1,p:1,g:250},
+ {s:'A',t:'Oh, really? I thought they were on Tuesdays.',r:1.02,p:1.2,g:250},
+ {s:'B',t:'They used to be, but we changed them this year. So, Mondays and Thursdays.',r:1,p:1,g:300},
+ {s:'A',t:'Okay, no problem. And how much does it cost?',r:1,p:1.08,g:300},
+ {s:'B',t:'It was two hundred and fifty pounds, but there&rsquo;s a special offer this month, so it&rsquo;s two hundred and fifteen pounds.',r:.97,p:1,g:300},
+ {s:'A',t:'Two hundred and fifteen. Brilliant! Thank you so much.',r:1,p:1.18,g:200}
+];
+const L2 = [
+ {s:'N',t:'Part two. You will hear part of a radio programme about why people put things off.',r:.95,p:1,g:700},
+ {s:'A',t:'Welcome back. With me today is Doctor James Hart, who studies procrastination. James, why do we put things off, even when we know it&rsquo;s a bad idea?',r:1,p:1.08,g:350},
+ {s:'B',t:'Well, most people think it&rsquo;s about being lazy, but actually, that&rsquo;s rarely the case. It&rsquo;s much more about managing emotions. When a task makes us feel anxious or bored, we avoid it to feel better in the short term.',r:.98,p:.98,g:300},
+ {s:'A',t:'Mm-hm. So it&rsquo;s a mood problem, not a time problem?',r:1,p:1.15,g:300},
+ {s:'B',t:'Exactly. In fact, in one of our studies, giving people more time didn&rsquo;t help at all. What helped was making the first step very small. Instead of &ldquo;write the essay&rdquo;, the goal becomes &ldquo;write one sentence&rdquo;.',r:.98,p:1,g:300},
+ {s:'A',t:'Oh, I like that! And what about phones? Are they to blame?',r:1.03,p:1.18,g:300},
+ {s:'B',t:'Partly. Phones don&rsquo;t cause procrastination, but they make it much easier. The simplest solution is surprisingly effective: put the phone in another room.',r:.98,p:.98,g:300},
+ {s:'A',t:'Really? That&rsquo;s all?',r:1,p:1.22,g:250},
+ {s:'B',t:'That&rsquo;s the first step, yes. And finally, be kind to yourself. People who forgive themselves for procrastinating actually procrastinate less the next time.',r:.97,p:1,g:200}
+];
+const LQ = [
+ {k:'g',l:'Surname',a:['kemp']},
+ {k:'g',l:'Course chosen',suf:'course',a:['evening']},
+ {k:'g',l:'Start date',pre:'March',a:['14','14th','fourteenth','the 14th']},
+ {k:'g',l:'Cost',pre:'&pound;',a:['215','215.00','two hundred and fifteen']},
+ {k:'m',s:'According to Dr Hart, people mainly procrastinate because&hellip;',o:['they are lazy.','they want to avoid bad feelings.','they do not have enough time.','their tasks are too easy.'],a:1},
+ {k:'m',s:'In his study, what helped people most?',o:['having more time','working in groups','making the first step very small','setting a strict deadline'],a:2},
+ {k:'m',s:'What does he say about phones?',o:['They are the main cause of procrastination.','They make procrastination easier.','They help people organise their work.','They have no effect at all.'],a:1},
+ {k:'m',s:'People who forgive themselves for procrastinating&hellip;',o:['procrastinate more often.','feel more anxious.','work more slowly.','procrastinate less later.'],a:3}
+];
+const WTASK = 'Some people prefer to study alone, while others prefer to study in a group. Which do you prefer, and why? Give reasons and examples from your own experience.';
+const SECS = [
+ {id:'uoe',name:'Grammar &amp; Vocabulary',min:12,n:20},
+ {id:'read',name:'Reading',min:12,n:8},
+ {id:'listen',name:'Listening',min:10,n:8},
+ {id:'write',name:'Writing',min:15,n:1},
+ {id:'speak',name:'Speaking',min:9,n:4}
+];
+const API = 'https://script.google.com/macros/s/AKfycbwEvtQ0aG15WxRfxZQ0cItoJkLkE_3FmCpJ4Ikw0DTGdDKMHiMZ8_xJeAs9GO-Vu0rY_A/exec';
+const SPQ = [
+ {q:'Let&rsquo;s talk about where you live. Do you live in a house or a flat?',sec:30},
+ {q:'What do you usually do at the weekend?',sec:30},
+ {q:'Do you prefer studying in the morning or in the evening? Why?',sec:30},
+ {q:'Describe a skill you would like to learn. You should say: what the skill is, why you want to learn it, how you would learn it, and explain how it would help you in the future.',sec:60,prep:45,card:true}
+];
+let REC = [];
+const $ = s => document.querySelector(s);
+const app = $('#app');
+let S = load() || fresh();
+if(S.stage==='test'||S.stage==='intro'){ S.resumeFrom=S.stage; S.stage='welcome'; if(S.sec===4){S.resumeFrom='intro';S.page=0} }
+if(S.stage==='assess'){ S.resumeFrom='assess'; S.stage='welcome'; }
+let timer = null;
+function fresh(){return {name:'',email:'',stage:'welcome',sec:0,page:0,ans:{uoe:{},read:{},listen:{}},write:'',left:{},played:{},done:false,ts:Date.now()}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function steps(){ $('#steps').innerHTML=SECS.map((s,i)=>`<i class="${S.stage==='result'||i<S.sec&&S.stage!=='welcome'?'done':(i===S.sec&&S.stage!=='welcome'?'on':'')}"></i>`).join('') }
+function secure(on){document.body.classList.toggle('secure',on); $('#wm').style.display=on?'block':'none'; if(on) wm(); }
+function wm(){const n=esc(S.name||'Candidate');const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='160'><text x='10' y='90' transform='rotate(-24 130 80)' font-family='Poppins,Arial' font-size='18' font-weight='700' fill='%23065a61'>${n} · EL-LEADER</text></svg>`;$('#wm').style.backgroundImage=`url("data:image/svg+xml;utf8,${svg.replace(/#/g,'%23')}")`}
+
+function render(){ document.body.classList.toggle('rp',S.stage==='result'); steps(); stopTimer(); window.scrollTo(0,0);
+ if(S.stage==='welcome') return welcome();
+ if(S.stage==='intro') return intro();
+ if(S.stage==='test') return test();
+ if(S.stage==='assess') return assess();
+ if(S.stage==='result') return result();
+}
+function welcome(){ secure(false); $('#tm').hidden=true;
+ const resume = !!(S.name && !S.done && S.resumeFrom);
+ if(S.done&&S.stage==='welcome'){S.stage='result';return render()}
+ app.innerHTML=`<div class="grid2"><div class="card"><span class="kick">IELTS PREPARATION COURSE</span>
+ <h1 class="big">Find your <em>level</em> in 50 minutes</h1>
+ <p class="lead">A short placement test that gives you a score out of 100, your CEFR level and an estimated IELTS band, so we can place you in the right group.</p>
+ <div class="facts"><div class="fact"><b>5</b><span>short sections</span></div><div class="fact"><b>50</b><span>minutes in total</span></div><div class="fact"><b>A2&ndash;C1</b><span>CEFR levels</span></div></div>
+ <div class="note">Use headphones for Listening and allow your microphone for Speaking (Chrome on a laptop works best). Your answers are saved automatically: if you close the page or lose your connection, you can continue from where you stopped on this device.</div></div>
+ <div class="card o"><h2 style="color:var(--td)">${resume?'Welcome back':'Before you start'}</h2>
+ ${resume?`<p class="lead">Your answers are saved, ${esc(S.name)}. Continue from where you stopped.</p><div class="row" style="margin-top:14px"><button class="btn" id="cont">Continue the test</button><button class="btn g" id="newc">Start as a new candidate</button></div>`:
+ `<label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" value="${esc(S.name)}">
+ <label class="f" for="em">Email (optional)</label><input type="email" id="em" autocomplete="email" value="${esc(S.email)}">
+ <ul class="ru"><li>Each section has its own timer.</li><li>You cannot go back to a section after you finish it.</li><li>The Listening audio plays <b>once</b>, like the real exam.</li><li>Speaking is recorded with your microphone.</li><li>Screenshots of the questions are not allowed.</li></ul>
+ <button class="btn" id="go" style="margin-top:8px">Start the test</button>`}</div></div>`;
+ if(resume){ $('#cont').onclick=()=>{S.stage=S.resumeFrom;delete S.resumeFrom;save();render()}; $('#newc').onclick=()=>{S=fresh();save();render()} }
+ else $('#go').onclick=()=>{const n=$('#nm').value.trim(); if(!n){$('#nm').focus();$('#nm').style.borderColor='#e95e10';return} S.name=n;S.email=$('#em').value.trim();S.stage='intro';S.sec=0;save();render()};
+}
+function intro(){ secure(false); $('#tm').hidden=true; const s=SECS[S.sec];
+ const d={uoe:'20 questions that get harder as you go. Choose the best answer for each gap.',read:'Two short texts with 8 questions. The text stays on screen next to the questions.',listen:'Two recordings with 8 questions. Each recording plays once. Read the questions before you press play.',write:'One short writing task. Write 120&ndash;150 words. It is marked automatically by AI using IELTS criteria.',speak:'Three short questions and one cue card, like IELTS Speaking. Each question is read aloud; you answer into your microphone. Your answers are assessed automatically by AI.'}[s.id];
+ app.innerHTML=`<div class="card" style="max-width:720px;margin:auto;text-align:center"><span class="kick">SECTION ${S.sec+1} OF ${SECS.length}</span><h1 class="big">${s.name}</h1><p class="lead" style="margin:auto">${d}</p>
+ <div class="facts" style="max-width:420px;margin:18px auto"><div class="fact"><b>${s.n}</b><span>${s.n>1?'questions':'task'}</span></div><div class="fact"><b>${s.min}</b><span>minutes</span></div></div>
+ <button class="btn t" id="b">Start section ${S.sec+1}</button></div>`;
+ const begin=()=>{S.stage='test';S.page=0;if(s.id==='speak'){REC=[];S.left[s.id]=s.min*60}else if(S.left[s.id]==null)S.left[s.id]=s.min*60;save();render()};
+ if(s.id==='speak'){ $('#b').textContent='Allow microphone and start'; $('#b').onclick=async()=>{ allowBlur=true; try{ await getMic(); allowBlur=false; begin() }catch(e){ allowBlur=false; $('#b').insertAdjacentHTML('afterend','<p class="note" style="margin-top:14px">We could not use your microphone. Please allow microphone access in your browser (the icon next to the address bar) and try again. Chrome on a laptop works best.</p>') } } }
+ else $('#b').onclick=begin;
+}
+function startTimer(id){ $('#tm').hidden=false; const tick=()=>{const l=S.left[id];$('#tm').textContent=`${String(Math.floor(l/60)).padStart(2,'0')}:${String(l%60).padStart(2,'0')}`;$('#tm').classList.toggle('low',l<=60)};
+ tick(); timer=setInterval(()=>{ if(document.body.classList.contains('paused'))return; S.left[id]=Math.max(0,S.left[id]-1); if(S.left[id]%5===0)save(); tick(); if(S.left[id]===0){stopTimer();finishSec()} },1000) }
+function stopTimer(){ if(timer){clearInterval(timer);timer=null} }
+function finishSec(){ speechStop(); stopRec(); if(S.sec<SECS.length-1){S.sec++;S.stage='intro'}else{S.stage='assess'} save(); render() }
+function opt(sec,i,o,a){return o.map((t,j)=>`<button class="op${S.ans[sec][i]===j?' sel':''}" data-s="${sec}" data-i="${i}" data-j="${j}">${t}</button>`).join('')}
+function bindOps(){ app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{S.ans[b.dataset.s][b.dataset.i]=+b.dataset.j;save();b.parentNode.querySelectorAll('.op').forEach(x=>x.classList.toggle('sel',x===b))}) }
+function test(){ secure(true); const s=SECS[S.sec]; startTimer(s.id);
+ if(s.id==='uoe') return uoe(); if(s.id==='read') return reading(); if(s.id==='listen') return listening(); if(s.id==='write') return writing(); return speakSec(); }
+function nav(prev,nextLabel,onPrev,onNext,info){ return `<div class="nav">${prev?`<button class="btn g" id="pv">Previous</button>`:'<span></span>'}<span class="pg">${info||''}</span><button class="btn" id="nx">${nextLabel}</button></div>` }
+function confirmBox(msg,yes){ const d=document.createElement('div');d.className='veil on';d.innerHTML=`<div class="card" style="color:var(--ink);max-width:460px"><h3 style="color:var(--td);font-size:22px;margin-bottom:8px">Finish this section?</h3><p>${msg}</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" id="cn">Go back</button><button class="btn" id="ok">Yes, finish</button></div></div>`;document.body.appendChild(d);d.querySelector('#cn').onclick=()=>d.remove();d.querySelector('#ok').onclick=()=>{d.remove();yes()} }
+function uoe(){ const per=5,pages=4,p=S.page; const items=UOE.slice(p*per,p*per+per);
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 1 &middot; GRAMMAR &amp; VOCABULARY</span><h2>Choose the best answer</h2><p>Questions ${p*per+1}&ndash;${p*per+per} of 20</p></div></div>`+
+ items.map((q,k)=>{const i=p*per+k;return `<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q[0].replace('___','<b style="color:var(--o)">_____</b>')}</span></div><div class="ops">${opt('uoe',i,q[1])}</div></div>`}).join('')+nav(p>0,p<pages-1?'Next':'Finish section','','',`Page ${p+1} / ${pages}`);
+ bindOps(); if(p>0)$('#pv').onclick=()=>{S.page--;save();render()};
+ $('#nx').onclick=()=>{ if(p<pages-1){S.page++;save();render()} else { const miss=20-Object.keys(S.ans.uoe).length; confirmBox(miss?`You have ${miss} unanswered question(s).`:'You can&rsquo;t come back to this section.',finishSec) } };
+}
+function reading(){ const p=S.page, T=p===0?TXT_A:TXT_B, qs=READ.map((q,i)=>[q,i]).filter(([q])=>q.x===(p===0?'A':'B'));
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 2 &middot; READING</span><h2>${p===0?'Text A':'Text B'}</h2><p>${p===0?'Questions 1&ndash;4: Do the statements agree with the text? Choose TRUE, FALSE or NOT GIVEN.':'Questions 5&ndash;8: Choose the correct answer.'}</p></div></div>
+ <div class="split"><div class="text"><h3>${T.t}</h3>${T.p.map(x=>`<p>${x}</p>`).join('')}</div><div>`+
+ qs.map(([q,i])=>`<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q.s}</span></div><div class="ops">${opt('read',i,q.o)}</div></div>`).join('')+`</div></div>`+nav(p>0,p===0?'Next text':'Finish section','','',`Text ${p+1} / 2`);
+ bindOps(); if(p>0)$('#pv').onclick=()=>{S.page--;save();render()};
+ $('#nx').onclick=()=>{ if(p===0){S.page=1;save();render()} else { const miss=8-Object.keys(S.ans.read).length; confirmBox(miss?`You have ${miss} unanswered question(s).`:'You can&rsquo;t come back to this section.',finishSec) } };
+}
+/* ---------- audio ---------- */
+let tts=null, voices=[], vA=null, vB=null, vN=null, speaking=false;
+
+function loadVoices(){ if(!('speechSynthesis' in window))return; voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+ const fem=/female|samantha|zira|libby|sonia|hazel|susan|serena|karen|moira|tessa|aria|jenny|natasha|emma|amy|kate/i, mal=/male|daniel|david|ryan|guy|george|arthur|oliver|alex|fred|thomas|james|christopher|brian/i;
+ const gb=v=>/en[-_]GB/i.test(v.lang);
+ vA = voices.find(v=>fem.test(v.name)&&gb(v)) || voices.find(v=>fem.test(v.name)) || voices[0] || null;
+ vB = voices.find(v=>mal.test(v.name)&&!/female/i.test(v.name)&&gb(v)) || voices.find(v=>mal.test(v.name)&&!/female/i.test(v.name)) || voices.find(v=>v!==vA) || vA;
+ vN = voices.find(v=>v!==vA&&v!==vB&&gb(v)) || vB; fillSel(); }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function fillSel(){ ['sa','sb'].forEach(id=>{const el=document.getElementById(id); if(!el)return; const cur=id==='sa'?vA:vB; el.innerHTML=voices.map((v,i)=>`<option value="${i}"${v===cur?' selected':''}>${esc(v.name)}</option>`).join('')}) }
+function plain(t){const d=document.createElement('div');d.innerHTML=t;return d.textContent}
+function speechStop(){ speaking=false; try{speechSynthesis.cancel()}catch(e){} try{tts&&tts.stop()}catch(e){} }
+async function play(lines,onEnd){ speaking=true;
+ if(tts){ try{ await tts.speak(lines.map(l=>({text:plain(l.t),voice:l.s==='A'?'airy':l.s==='B'?'rounded':'glassy',rate:Math.min(1.5,Math.max(.7,l.r)),language:'en'}))); speaking=false; onEnd(); return }catch(e){ if(!speaking)return } }
+ if(!('speechSynthesis' in window)){ speaking=false; onEnd(true); return }
+ let i=0; const next=()=>{ if(!speaking)return; if(i>=lines.length){speaking=false;onEnd();return}
+  const l=lines[i++]; const u=new SpeechSynthesisUtterance(plain(l.t)); const v=l.s==='A'?vA:l.s==='B'?vB:vN; if(v){u.voice=v;u.lang=v.lang}
+  u.rate=l.r*(l.s==='N'?.95:1); u.pitch=v===vB&&vA===vB?(l.s==='B'?.75:1.35):l.p; u.onend=()=>setTimeout(next,l.g||300); u.onerror=()=>setTimeout(next,200); speechSynthesis.speak(u) };
+ speechSynthesis.cancel(); setTimeout(next,250); }
+function listening(){ const p=S.page, L=p===0?L1:L2, key='l'+p, qs=LQ.map((q,i)=>[q,i]).filter(([q,i])=>p===0?i<4:i>=4);
+ const used=S.played[key]||0;
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 3 &middot; LISTENING</span><h2>${p===0?'Part 1 &middot; A phone call':'Part 2 &middot; A radio interview'}</h2><p>${p===0?'Questions 1&ndash;4: Write ONE WORD AND/OR A NUMBER for each answer.':'Questions 5&ndash;8: Choose the correct answer.'}</p></div></div>
+ <div class="player" id="pl"><button class="pb" id="pb" aria-label="Play recording"${used>=1?' disabled':''}>&#9654;</button><div class="pi"><b id="ps">${used>=1?'Recording played':'Read the questions, then press play'}</b><span>The recording plays once. Use headphones.</span>
+ ${tts?'':`<div class="vs"><label>Speaker 1 <select id="sa"></select></label><label>Speaker 2 <select id="sb"></select></label></div>`}</div><div class="wave">${'<i></i>'.repeat(9)}</div></div>
+ ${used>=1&&!S.played[key+'r']?`<p style="font-size:13.5px;color:var(--mut);margin:-6px 0 14px">Audio problem? <button class="btn g" id="rp" style="min-height:36px;padding:6px 14px;font-size:13.5px">Play again (once only)</button></p>`:''}`+
+ (p===0?`<div class="form"><h3>Westbridge Language School &middot; Booking form</h3>`+qs.map(([q,i])=>`<div class="fr"><b>${i+1}. ${q.l}</b><div>${q.pre?q.pre+' ':''}<input class="gap" data-i="${i}" type="text" autocomplete="off" spellcheck="false" value="${esc(S.ans.listen[i]??'')}">${q.suf?' '+q.suf:''}</div></div>`).join('')+'</div>'
+ : qs.map(([q,i])=>`<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q.s}</span></div><div class="ops">${opt('listen',i,q.o)}</div></div>`).join(''))+nav(false,p===0?'Next part':'Finish section','','',`Part ${p+1} / 2`);
+ fillSel(); bindOps();
+ app.querySelectorAll('.gap').forEach(g=>g.oninput=()=>{S.ans.listen[g.dataset.i]=g.value;save()});
+ const sa=$('#sa'),sb=$('#sb'); if(sa)sa.onchange=()=>{vA=voices[+sa.value]}; if(sb)sb.onchange=()=>{vB=voices[+sb.value]};
+ const go=(flag)=>{ S.played[flag]=1; save(); $('#pb').disabled=true; $('#pl').classList.add('playing'); $('#ps').textContent='Playing&hellip;'.replace('&hellip;','…');
+  play(L,(fail)=>{ $('#pl')&&$('#pl').classList.remove('playing'); if($('#ps'))$('#ps').textContent=fail?'Audio is not available in this browser':'Recording finished'; if(fail){S.played[flag]=0;save()} }) };
+ $('#pb').onclick=()=>go(key); const rp=$('#rp'); if(rp) rp.onclick=()=>{rp.parentNode.remove();go(key+'r')};
+ $('#nx').onclick=()=>{ speechStop(); if(p===0){S.page=1;save();render()} else confirmBox('You can&rsquo;t come back to this section.',finishSec) };
+}
+function words(t){return (t.trim().match(/\S+/g)||[]).length}
+function writing(){ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 4 &middot; WRITING</span><h2>Write 120&ndash;150 words</h2><p>Your answer will be marked automatically by AI.</p></div></div>
+ <div class="split"><div class="text" style="position:static;max-height:none"><h3>Your task</h3><p style="font-size:17px">${WTASK}</p><div class="note" style="margin-top:12px">Plan for 2 minutes. Give your opinion, two reasons and one example. Check your grammar and spelling at the end.</div></div>
+ <div class="q"><textarea id="wt" spellcheck="false" placeholder="Start writing here&hellip;">${esc(S.write)}</textarea><p>Word count: <span class="wc" id="wc">0</span></p></div></div>`+nav(false,'Finish the test','','','');
+ const wt=$('#wt'), wc=$('#wc'); const upd=()=>{const n=words(wt.value);wc.textContent=n;wc.classList.toggle('ok',n>=120)}; upd();
+ ['paste','drop'].forEach(e=>wt.addEventListener(e,ev=>ev.preventDefault()));
+ wt.oninput=()=>{S.write=wt.value;upd();save()};
+ $('#nx').onclick=()=>confirmBox(words(wt.value)<120?`Your answer has ${words(wt.value)} words (minimum 120). Finish anyway?`:'Submit your writing and see your result.',finishSec);
+}
+
+/* ---------- speaking ---------- */
+let stream=null, rec=null, chunks=[], allowBlur=false, spTimer=null;
+async function getMic(){ if(stream&&stream.active)return stream; stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); return stream }
+function mime(){ const c=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']; return (window.MediaRecorder&&c.find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)))||'' }
+function stopRec(){ clearInterval(spTimer); try{ if(rec&&rec.state!=='inactive') rec.stop() }catch(e){} }
+function say(t){ return new Promise(res=>{ if(!('speechSynthesis' in window))return res(); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain(t)); const v=vN||vB||vA; if(v){u.voice=v;u.lang=v.lang} u.rate=.95; u.pitch=1; u.onend=res; u.onerror=res; speechSynthesis.speak(u); setTimeout(res,20000) }) }
+function speakSec(){ const i=S.page, q=SPQ[i];
+ if(i>=SPQ.length){ return finishSec() }
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 5 &middot; SPEAKING</span><h2>${q.card?'Part 2 &middot; Cue card':'Part 1 &middot; Question '+(i+1)+' of 3'}</h2><p>${q.card?`You have ${q.prep} seconds to prepare, then speak for up to 1 minute.`:'Answer in 2&ndash;3 sentences (about 20&ndash;30 seconds).'}</p></div></div>
+ <div class="card" style="max-width:760px;margin:auto;text-align:center"><p style="font-size:${q.card?'19':'22'}px;font-weight:700;color:var(--td);line-height:1.45">${q.card?q.q.replace('You should say:','<br><span style=\'font-weight:600;color:var(--mut);font-size:16px\'>You should say:</span>').replace(/, (why|how|and explain)/g,'<br>&middot; $1').replace('say: what','say:<br>&middot; what'):q.q}</p>
+ <div class="player" style="justify-content:center;margin-top:16px" id="pl"><div class="pi" style="flex:none;text-align:center"><b id="ps">Listen to the examiner&hellip;</b><span id="pt" style="font-size:30px;font-weight:800;color:#fff;display:block">&nbsp;</span></div><div class="wave">${'<i></i>'.repeat(9)}</div></div>
+ <button class="btn" id="dn" disabled>Finish my answer</button></div>`;
+ const ps=$('#ps'), pt=$('#pt'), dn=$('#dn'), pl=$('#pl');
+ const count=(sec,lab,done)=>{ let l=sec; ps.textContent=lab; pt.textContent=l+'s'; clearInterval(spTimer); spTimer=setInterval(()=>{ if(document.body.classList.contains('paused'))return; l--; pt.textContent=l+'s'; if(l<=0){clearInterval(spTimer);done()} },1000) };
+ const next=()=>{ S.page++; save(); render() };
+ const record=async()=>{ try{ await getMic() }catch(e){ ps.textContent='Microphone not available'; return }
+  chunks=[]; const m=mime(); rec=new MediaRecorder(stream,m?{mimeType:m}:undefined);
+  rec.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data) };
+  rec.onstop=()=>{ REC[i]=new Blob(chunks,{type:rec.mimeType||m||'audio/webm'}); pl.classList.remove('playing'); next() };
+  rec.start(); pl.classList.add('playing'); dn.disabled=false; count(q.sec,'Recording&hellip; speak now'.replace('&hellip;','…'),()=>stopRec()) };
+ dn.onclick=()=>{ dn.disabled=true; stopRec() };
+ (async()=>{ await say(q.card?'Now, part two. I am going to give you a topic. '+q.q+' You have '+q.prep+' seconds to prepare.':q.q);
+   if(q.card){ count(q.prep,'Prepare your answer',()=>{ say('All right. Please start speaking now.').then(record) }) } else record(); })();
+}
+function b64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=rej; r.readAsDataURL(blob) }) }
+async function post(body){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}); const j=await r.json(); if(!j.ok)throw new Error(j.error||'failed'); return j }
+async function assess(){ secure(false); $('#tm').hidden=true; try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
+ const steps=['Marking your writing','Marking your speaking','Preparing your report'];
+ app.innerHTML=`<div class="card" style="max-width:640px;margin:auto;text-align:center"><span class="kick">ALMOST DONE</span><h1 class="big" style="font-size:34px">Preparing your result</h1><p class="lead" style="margin:auto">The AI examiner is marking your writing and speaking. This takes about 30&ndash;60 seconds. Please keep this page open.</p>
+ <div style="text-align:left;max-width:360px;margin:20px auto">${steps.map((t,k)=>`<p id="as${k}" style="font-weight:600;color:var(--mut);margin:10px 0">&#9675; ${t}</p>`).join('')}</div></div>`;
+ const mark=(k,st)=>{ const e=$('#as'+k); if(e){ e.innerHTML=(st==='ok'?'&#10003; ':st==='run'?'&#9203; ':'&#9888; ')+steps[k]+(st==='fail'?' (will retry)':''); e.style.color=st==='ok'?'#0a8a66':st==='run'?'#e95e10':'#b26a0a' } };
+ const tryTwice=async f=>{ try{ return await f() }catch(e){ await new Promise(r=>setTimeout(r,2500)); return await f() } };
+ if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',task:plain(WTASK),text:S.write})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
+ if(!S.sAI){ mark(1,'run'); try{ const audio=[]; for(const b of REC){ audio.push(b?{mime:(b.type||'audio/webm').split(';')[0],data:await b64(b)}:null) }
+   if(!audio.some(Boolean)) throw new Error('no audio');
+   S.sAI=await tryTwice(()=>post({action:'speaking',questions:SPQ.map(x=>plain(x.q)),audio})); save(); mark(1,'ok') }catch(e){ mark(1,'fail') } } else mark(1,'ok');
+ mark(2,'ok'); S.done=true; S.stage='result'; save();
+ setTimeout(render,700);
+}
+
+/* ---------- result ---------- */
+function score(){ const u=UOE.map((q,i)=>S.ans.uoe[i]===q[2]?1:0), r=READ.map((q,i)=>S.ans.read[i]===q.a?1:0);
+ const l=LQ.map((q,i)=>q.k==='g'?(q.a.includes(String(S.ans.listen[i]??'').trim().toLowerCase().replace(/[£.,]/g,'').replace(/\s+/g,' ').replace(/^march /,''))?1:0):(S.ans.listen[i]===q.a?1:0));
+ const lev=LV.map((_,k)=>u.filter((x,i)=>UOE[i][3]===k&&x).length);
+ const sum=a=>a.reduce((x,y)=>x+y,0); const us=sum(u),rs=sum(r),ls=sum(l);
+ const wb=S.wAI?Number(S.wAI.band)||0:null, sb=S.sAI?Number(S.sAI.band)||0:null;
+ const obj=us/20*25+rs/8*15+ls/8*20; let pct;
+ if(wb!=null&&sb!=null) pct=Math.round(obj+wb/9*20+sb/9*20); else if(wb!=null) pct=Math.round((obj+wb/9*20)/80*100); else if(sb!=null) pct=Math.round((obj+sb/9*20)/80*100); else pct=Math.round(obj/60*100);
+ let cefr,band,course; if(pct<35){cefr='A2';band='3.5 &ndash; 4.0';course='General English (pre-IELTS) first, to build a strong B1 base'}
+ else if(pct<55){cefr='B1';band='4.5 &ndash; 5.0';course='IELTS Foundation: skills and language for Band 5.5&ndash;6.0'}
+ else if(pct<65){cefr='B2';band='5.5 &ndash; 6.0';course='IELTS Preparation: the main course, targeting Band 6.5'}
+ else if(pct<75){cefr='B2+';band='6.0 &ndash; 6.5';course='IELTS Preparation: the main course, targeting Band 7.0'}
+ else if(pct<90){cefr='C1';band='7.0 &ndash; 7.5';course='IELTS Intensive: exam strategies and full mock tests'}
+ else {cefr='C1+';band='8.0+';course='Exam practice: mock tests with examiner feedback'}
+ let hi=-1; lev.forEach((v,k)=>{if(v>=3)hi=k}); const cons=Math.abs((hi<0?0:hi)-LV.indexOf(cefr.replace('+','')))<=1;
+ return {us,rs,ls,pct,cefr,band,course,lev,cons,wb,sb} }
+function lvlOf(p){ return p<40?['A2','4.0']:p<60?['B1','4.5 &ndash; 5.0']:p<75?['B2','5.5 &ndash; 6.5']:p<90?['C1','7.0 &ndash; 7.5']:['C1+','8.0+'] }
+function bandLvl(b){ return b<3?'A1':b<4?'A2':b<5.5?'B1':b<7?'B2':b<8.5?'C1':'C2' }
+const OBJFB={
+ uoe:['Focus on basic tenses, articles and everyday vocabulary.','Good everyday grammar. Work on perfect tenses, passives and word forms.','Solid range. Work on complex structures and precise collocations.','Strong control of advanced grammar and vocabulary.','Excellent, near-native accuracy.'],
+ read:['Practise reading short texts for the main idea and key words.','You understand clear texts. Practise True / False / Not Given and paraphrase.','Good reading. Work on speed and tricky distractors.','Very good reading of complex texts.','Excellent reading accuracy.'],
+ listen:['Practise listening for numbers, names and spelling.','You follow clear speech. Practise note completion and paraphrased answers.','Good listening. Work on distractors and speaker attitude.','Very good listening, including opinions and detail.','Excellent listening accuracy.']};
+function result(){ secure(false); $('#tm').hidden=true; speechStop(); const R=score(), deg=R.pct/100*360;
+ const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const idx=p=>p<40?0:p<60?1:p<75?2:p<90?3:4;
+ const obj=[['Grammar &amp; Vocabulary','uoe',R.us,20],['Reading','read',R.rs,8],['Listening','listen',R.ls,8]].map(([n,k,v,m])=>{ const p=Math.round(v/m*100), L=lvlOf(p);
+  return `<div class="sk"><div class="skh"><b>${n}</b><span class="skc">${L[0]}</span></div>
+  <div class="skn"><strong>${v}<small>/${m}</small></strong><em>IELTS &asymp; ${L[1]}</em></div>
+  <div class="tr"><i style="width:${p}%"></i></div>
+  ${k==='uoe'?`<div class="lvm">${LV.map((l,j)=>`<span class="${R.lev[j]>=3?'p':''}">${l} ${R.lev[j]}/5</span>`).join('')}</div>`:''}
+  <p>${OBJFB[k][idx(p)]}</p></div>` }).join('');
+ const ai=[['Writing',S.wAI,['TR','CC','LR','GRA'],['Task','Coherence','Vocab','Grammar']],['Speaking',S.sAI,['FC','LR','GRA','P'],['Fluency','Vocab','Grammar','Pronun.']]].map(([n,a,k,l])=>{
+  if(!a) return `<div class="sk pend"><div class="skh"><b>${n}</b><span class="skc">&ndash;</span></div><p>The AI examiner could not mark this part (connection problem).</p><button class="btn t sm" data-retry="1">Try again</button></div>`;
+  const b=Number(a.band)||0;
+  return `<div class="sk ai"><div class="skh"><b>${n}</b><span class="skc">${esc(a.cefr||bandLvl(b))}</span></div>
+  <div class="skn"><strong>${b.toFixed(1)}<small> band</small></strong><em>AI examiner</em></div>
+  <div class="tr"><i style="width:${b/9*100}%;background:linear-gradient(90deg,var(--ol),var(--o))"></i></div>
+  <div class="crit">${k.map((c,j)=>`<span><b>${esc(a.criteria&&a.criteria[c]!=null?a.criteria[c]:'-')}</b>${l[j]}</span>`).join('')}</div>
+  <p>${esc(a.feedback||'')}</p></div>` }).join('');
+ app.innerHTML=`<div class="report" id="report">
+ <div class="rh"><img src="${document.querySelector('.lg img').src}" alt="EL-LEADER Training Academy"><div><span class="kick">PLACEMENT TEST REPORT</span><h2>${esc(S.name)}</h2><p>${date} &middot; IELTS Preparation</p></div></div>
+ <div class="rtop"><div class="ring" style="background:conic-gradient(var(--o) 0 ${deg}deg,#d7ecea ${deg}deg 360deg)"><div><b>${R.pct}</b><span>TOTAL / 100</span></div></div>
+ <div class="badges"><div class="bd t"><small>OVERALL CEFR LEVEL</small><b>${R.cefr}</b></div><div class="bd"><small>ESTIMATED IELTS BAND</small><b style="font-size:22px">${R.band}</b></div>
+ <div class="rec" style="grid-column:1/-1;margin-top:4px"><b>Recommended course:</b> ${R.course}.</div></div></div>
+ <div class="skills">${obj}${ai}</div>
+ <p class="foot">Take a screenshot of this report and send it to your trainer. The IELTS band is an estimate from this placement test, not an official IELTS score.</p></div>
+ <div class="row" style="justify-content:center;margin-top:16px"><button class="btn g" id="nw">New candidate</button></div>`;
+ document.querySelectorAll('[data-retry]').forEach(x=>x.onclick=()=>{ S.stage='assess'; save(); assess() });
+ $('#nw').onclick=()=>{ const d=document.createElement('div');d.className='veil on';d.innerHTML=`<div class="card" style="color:var(--ink);max-width:440px"><h3 style="color:var(--td);font-size:22px;margin-bottom:8px">Start a new test?</h3><p>Make sure you have taken a screenshot of this report first. This clears it from this device.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" id="cn">Cancel</button><button class="btn" id="ok">Clear and start</button></div></div>`;document.body.appendChild(d);d.querySelector('#cn').onclick=()=>d.remove();d.querySelector('#ok').onclick=()=>{d.remove();S=fresh();save();render()} };
+}
+/* ---------- protection on question pages ---------- */
+const veil=$('#veil');
+function pause(){ if(!document.body.classList.contains('secure'))return; veil.classList.add('on'); document.body.classList.add('paused'); try{window.speechSynthesis&&speechSynthesis.pause()}catch(e){} try{tts&&tts.pause()}catch(e){} }
+$('#unveil').onclick=()=>{ veil.classList.remove('on'); document.body.classList.remove('paused'); try{speechSynthesis.resume()}catch(e){} try{tts&&tts.resume()}catch(e){} };
+document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('secure'))e.preventDefault()});
+['copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(document.body.classList.contains('secure'))e.preventDefault()}));
+document.addEventListener('keydown',e=>{ if(!document.body.classList.contains('secure'))return;
+ const k=e.key.toLowerCase(); if(k==='printscreen'||(e.metaKey&&e.shiftKey&&['3','4','5','s'].includes(k))||((e.ctrlKey||e.metaKey)&&['p','s','c','u'].includes(k))){e.preventDefault();pause()} });
+document.addEventListener('keyup',e=>{ if(e.key==='PrintScreen'&&document.body.classList.contains('secure')){pause()} });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){save();pause()} });
+window.addEventListener('blur',()=>{ setTimeout(()=>{ const a=document.activeElement; if(allowBlur||(a&&a.tagName==='SELECT'))return; if(document.body.classList.contains('secure'))pause() },50) });
+window.addEventListener('beforeunload',save);
+render();
+}
+</script>
+</body>
+</html>
