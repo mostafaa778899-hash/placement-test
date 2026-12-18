@@ -262,13 +262,17 @@ const SPQ = [
  {q:'Describe a skill you would like to learn. You should say: what the skill is, why you want to learn it, how you would learn it, and explain how it would help you in the future.',sec:60,prep:45,card:true}
 ];
 let REC = [];
+const IDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(this.db);const q=indexedDB.open('elleader_rec',1);q.onupgradeneeded=()=>q.result.createObjectStore('rec');q.onsuccess=()=>{this.db=q.result;res(this.db)};q.onerror=()=>rej(q.error)})},
+ async put(i,b){try{const d=await this.open();d.transaction('rec','readwrite').objectStore('rec').put(b,i)}catch(e){}},
+ async all(){try{const d=await this.open();return await new Promise(res=>{const out=[];const c=d.transaction('rec').objectStore('rec').openCursor();c.onsuccess=()=>{const k=c.result;if(k){out[k.key]=k.value;k.continue()}else res(out)};c.onerror=()=>res([])})}catch(e){return []}},
+ async clear(){try{const d=await this.open();d.transaction('rec','readwrite').objectStore('rec').clear()}catch(e){}}};
 const $ = s => document.querySelector(s);
 const app = $('#app');
 let S = load() || fresh();
 if(S.stage==='test'||S.stage==='intro'){ S.resumeFrom=S.stage; S.stage='welcome'; if(S.sec===4){S.resumeFrom='intro';S.page=0} }
 if(S.stage==='assess'){ S.resumeFrom='assess'; S.stage='welcome'; }
 let timer = null;
-function fresh(){return {name:'',email:'',stage:'welcome',sec:0,page:0,ans:{uoe:{},read:{},listen:{}},write:'',left:{},played:{},done:false,ts:Date.now()}}
+function fresh(){IDB.clear();return {name:'',email:'',stage:'welcome',sec:0,page:0,ans:{uoe:{},read:{},listen:{}},write:'',left:{},played:{},done:false,ts:Date.now()}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -305,7 +309,7 @@ function intro(){ secure(false); $('#tm').hidden=true; const s=SECS[S.sec];
  app.innerHTML=`<div class="card" style="max-width:720px;margin:auto;text-align:center"><span class="kick">SECTION ${S.sec+1} OF ${SECS.length}</span><h1 class="big">${s.name}</h1><p class="lead" style="margin:auto">${d}</p>
  <div class="facts" style="max-width:420px;margin:18px auto"><div class="fact"><b>${s.n}</b><span>${s.n>1?'questions':'task'}</span></div><div class="fact"><b>${s.min}</b><span>minutes</span></div></div>
  <button class="btn t" id="b">Start section ${S.sec+1}</button></div>`;
- const begin=()=>{S.stage='test';S.page=0;if(s.id==='speak'){REC=[];S.left[s.id]=s.min*60}else if(S.left[s.id]==null)S.left[s.id]=s.min*60;save();render()};
+ const begin=()=>{S.stage='test';S.page=0;if(s.id==='speak'){REC=[];IDB.clear();S.left[s.id]=s.min*60}else if(S.left[s.id]==null)S.left[s.id]=s.min*60;save();render()};
  if(s.id==='speak'){ $('#b').textContent='Allow microphone and start'; $('#b').onclick=async()=>{ allowBlur=true; try{ await getMic(); allowBlur=false; begin() }catch(e){ allowBlur=false; $('#b').insertAdjacentHTML('afterend','<p class="note" style="margin-top:14px">We could not use your microphone. Please allow microphone access in your browser (the icon next to the address bar) and try again. Chrome on a laptop works best.</p>') } } }
  else $('#b').onclick=begin;
 }
@@ -396,7 +400,7 @@ function speakSec(){ const i=S.page, q=SPQ[i];
  const record=async()=>{ try{ await getMic() }catch(e){ ps.textContent='Microphone not available'; return }
   chunks=[]; const m=mime(); rec=new MediaRecorder(stream,m?{mimeType:m}:undefined);
   rec.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data) };
-  rec.onstop=()=>{ REC[i]=new Blob(chunks,{type:rec.mimeType||m||'audio/webm'}); pl.classList.remove('playing'); next() };
+  rec.onstop=()=>{ REC[i]=new Blob(chunks,{type:rec.mimeType||m||'audio/webm'}); IDB.put(i,REC[i]); pl.classList.remove('playing'); next() };
   rec.start(); pl.classList.add('playing'); dn.disabled=false; count(q.sec,'Recording&hellip; speak now'.replace('&hellip;','…'),()=>stopRec()) };
  dn.onclick=()=>{ dn.disabled=true; stopRec() };
  (async()=>{ await say(q.card?'Now, part two. I am going to give you a topic. '+q.q+' You have '+q.prep+' seconds to prepare.':q.q);
@@ -409,14 +413,20 @@ async function assess(){ secure(false); $('#tm').hidden=true; try{stream&&stream
  app.innerHTML=`<div class="card" style="max-width:640px;margin:auto;text-align:center"><span class="kick">ALMOST DONE</span><h1 class="big" style="font-size:34px">Preparing your result</h1><p class="lead" style="margin:auto">The AI examiner is marking your writing and speaking. This takes about 30&ndash;60 seconds. Please keep this page open.</p>
  <div style="text-align:left;max-width:360px;margin:20px auto">${steps.map((t,k)=>`<p id="as${k}" style="font-weight:600;color:var(--mut);margin:10px 0">&#9675; ${t}</p>`).join('')}</div></div>`;
  const mark=(k,st)=>{ const e=$('#as'+k); if(e){ e.innerHTML=(st==='ok'?'&#10003; ':st==='run'?'&#9203; ':'&#9888; ')+steps[k]+(st==='fail'?' (will retry)':''); e.style.color=st==='ok'?'#0a8a66':st==='run'?'#e95e10':'#b26a0a' } };
- const tryTwice=async f=>{ try{ return await f() }catch(e){ await new Promise(r=>setTimeout(r,2500)); return await f() } };
- if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',task:plain(WTASK),text:S.write})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
- if(!S.sAI){ mark(1,'run'); try{ const audio=[]; for(const b of REC){ audio.push(b?{mime:(b.type||'audio/webm').split(';')[0],data:await b64(b)}:null) }
+ const tryTwice=async f=>{ const waits=[4000,15000]; for(let k=0;;k++){ try{ return await f() }catch(e){ if(k>=waits.length) throw e; await new Promise(r=>setTimeout(r,waits[k])) } } };
+ if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',name:S.name,email:S.email,task:plain(WTASK),text:S.write})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
+ if(!S.sAI){ mark(1,'run'); try{ if(!REC.some(Boolean)) REC=await IDB.all(); const audio=[]; for(const b of REC){ audio.push(b?{mime:(b.type||'audio/webm').split(';')[0],data:await b64(b)}:null) }
    if(!audio.some(Boolean)) throw new Error('no audio');
-   S.sAI=await tryTwice(()=>post({action:'speaking',questions:SPQ.map(x=>plain(x.q)),audio})); save(); mark(1,'ok') }catch(e){ mark(1,'fail') } } else mark(1,'ok');
- mark(2,'ok'); S.done=true; S.stage='result'; save();
+   S.sAI=await tryTwice(()=>post({action:'speaking',name:S.name,email:S.email,questions:SPQ.map(x=>plain(x.q)),audio})); save(); mark(1,'ok') }catch(e){ mark(1,'fail') } } else mark(1,'ok');
+ mark(2,'ok'); S.done=true; S.stage='result'; save(); saveSheet();
  setTimeout(render,700);
 }
+
+/* ---------- send the full result to the trainer's sheet ---------- */
+function saveSheet(){ try{ const R=score(), w=S.wAI||{}, sp=S.sAI||{}, sig=[S.name,R.pct,w.band,sp.band].join('|'); if(S.savedSig===sig) return;
+ post({action:'save',name:S.name,email:S.email||'',score:R.pct,cefr:R.cefr,band:plain(R.band),uoe:R.us,read:R.rs,listen:R.ls,
+  wBand:S.wAI?w.band:'not marked',sBand:S.sAI?sp.band:'not marked',wFeedback:w.feedback||'',sFeedback:sp.feedback||'',course:plain(R.course),
+  writing:S.write||'',transcript:sp.transcript||'',audioUrl:sp.audioUrl||''}).then(()=>{S.savedSig=sig;save()}).catch(()=>{}) }catch(e){} }
 
 /* ---------- result ---------- */
 function score(){ const u=UOE.map((q,i)=>S.ans.uoe[i]===q[2]?1:0), r=READ.map((q,i)=>S.ans.read[i]===q.a?1:0);
