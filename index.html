@@ -171,42 +171,55 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:16px;line-height:1.6
 
 <script>
 {
-const KEY = 'elleader_placement_v1';
-const LV = ['A2','B1','B2','C1'];
+const KEY = 'elleader_placement_v3';
+const LV = ['A2','B1','B2','C1','C2'];
 const UOE = [
- ['She ___ to work by bus every day.',['go','goes','going','is go'],1,0],
- ['How ___ money do you have with you?',['many','lot','much','few'],2,0],
- ['I ___ my keys yesterday, so I couldn&rsquo;t get in.',['lose','lost','losed','have lost'],1,0],
- ['This is the ___ film I have ever seen.',['good','better','most good','best'],3,0],
- ['There aren&rsquo;t ___ eggs left in the fridge.',['any','some','much','a'],0,0],
- ['If it rains tomorrow, we ___ at home.',['stay','would stay','will stay','stayed'],2,1],
- ['I&rsquo;ve lived in this city ___ 2019.',['for','since','from','during'],1,1],
- ['She&rsquo;s very interested ___ learning Spanish.',['in','on','at','for'],0,1],
- ['You ___ wear a uniform. It&rsquo;s optional.',['mustn&rsquo;t','can&rsquo;t','shouldn&rsquo;t','don&rsquo;t have to'],3,1],
- ['The book ___ by millions of people around the world.',['has read','has been read','is reading','read'],1,1],
+ ['I&rsquo;m still not used to ___ up so early for work.',['get','getting','got','have got'],1,1],
+ ['He suggested ___ a taxi to the airport.',['to take','taking','us to take','that taking'],1,1],
+ ['This is the village ___ my grandparents grew up.',['which','that','where','what'],2,1],
+ ['You ___ have told me earlier! I could have helped you.',['must','should','would','can'],1,1],
+ ['She asked me where ___.',['did I live','I lived','do I live','I was live'],1,1],
  ['By the time we arrived, the film ___.',['started','has started','had already started','was starting'],2,2],
- ['I wish I ___ more free time to study.',['had','have','will have','would have'],0,2],
- ['The government should take ___ to reduce air pollution.',['actions to do','steps on','plans','measures'],3,2],
- ['___ feeling tired, she finished the report on time.',['Although','Despite','However','Even'],1,2],
+ ['I wish I ___ more attention in class last year.',['paid','had paid','would pay','have paid'],1,2],
+ ['Despite ___ hard, he failed the exam.',['he studied','of studying','studying','to study'],2,2],
+ ['Neither the manager nor the employees ___ aware of the change.',['was','were','has been','is'],1,2],
+ ['The meeting has been ___ until next week because of the storm.',['put off','put out','put up','put away'],0,2],
+ ['It&rsquo;s high time we ___ a decision about this.',['make','made','will make','have made'],1,2],
  ['The new law had a significant impact ___ small businesses.',['in','at','on','to'],2,2],
- ['Not only ___ late, but he also forgot the documents.',['did he arrive','he arrived','he did arrive','arrived he'],0,3],
- ['Had I known about the problem, I ___ it earlier.',['would fix','fixed','had fixed','would have fixed'],3,3],
- ['The results were ___ with those of previous studies.',['coherent','consistent','constant','compatible to'],1,3],
+ ['Not only ___ late, but he also forgot the documents.',['did he arrive','he arrived','he did arrive','he had arrived'],0,3],
+ ['If she had accepted the job in London, she ___ much richer now.',['would be','would have been','will be','had been'],0,3],
+ ['The results were ___ with those of previous studies.',['coherent','consistent','constant','coincident'],1,3],
  ['Her argument was so ___ that nobody could disagree with it.',['compulsive','competing','compelling','complying'],2,3],
- ['The fall in sales can be ___ to the rise in prices.',['attributed','contributed','blamed','caused'],0,3]
+ ['The fall in sales can be ___ to the rise in prices.',['attributed','contributed','blamed','caused'],0,3],
+ ['No sooner ___ the house than it started to pour with rain.',['had we left','we had left','did we leave','we left'],0,3],
+ ['The company is ___ to announce record profits this year.',['probable','likely','possibly','presumably'],1,3],
+ ['Little ___ that the decision would change her life completely.',['did she know','she knew','she did know','knew she'],0,4],
+ ['It is essential that every applicant ___ the form before Friday.',['submits','submit','will submit','has submitted'],1,4],
+ ['The proposal was rejected on the ___ that it would cost too much.',['cause','grounds','reason','account'],1,4],
+ ['Rarely ___ such a clear consensus among researchers on this issue.',['there has been','has there been','there was','was there being'],1,4],
+ ['The new policy is likely to ___ the gap between rich and poor regions.',['widen','enlarge','grow','raise'],0,4],
+ ['Were the plan ___, thousands of jobs would be lost.',['approve','to be approved','approving','been approved'],1,4]
 ];
-const TXT_A = {t:'Text A &middot; Gardens in the City',p:['In recent years, many cities around the world have started to turn empty spaces into community gardens. These gardens are usually managed by local residents, who grow vegetables, fruit and flowers together.','Supporters say the gardens help people to eat more healthily and to get to know their neighbours. In some cities, schools use the gardens to teach children where their food comes from.','However, finding suitable land is not always easy, as building companies often want the same spaces for new homes. To solve this, some local councils now offer free land to groups who agree to look after it for at least five years.']};
+const TXT_A = {t:'Text A &middot; The Four-Day Week',p:['When a number of companies in several countries trialled a four-day working week, with no reduction in pay, the results surprised even some of the organisers. Most firms reported that productivity stayed the same or rose slightly, while staff took fewer days off sick.','Critics, however, point out that the trials involved mainly office-based businesses that had volunteered to take part, and were therefore likely to be enthusiastic about the idea. Whether the same benefits would appear in hospitals, schools or factories, where work cannot simply be done faster, remains unclear.','Nevertheless, the majority of participating companies chose to keep the shorter week after the trial ended, and a few have since reduced hours even further.']};
 const TXT_B = {t:'Text B &middot; Sleep and Memory',p:['Scientists have long known that sleep plays a part in learning, but recent research suggests that its role is far more active than previously thought. During deep sleep, the brain appears to replay experiences from the day, strengthening the connections between the neurons that store new information.','In one study, students who slept after learning a list of unfamiliar words remembered significantly more of them the next morning than students who stayed awake for the same period. Interestingly, the benefit was greatest for the words that students had found most difficult. Researchers believe the sleeping brain prioritises memories that it judges to be important or fragile.','These findings have led some educators to question the value of late-night revision before exams, arguing that a full night&rsquo;s sleep may be a more effective use of a student&rsquo;s time.']};
 const TFNG = ['TRUE','FALSE','NOT GIVEN'];
+const YNNG = ['YES','NO','NOT GIVEN'];
+const TXT_C = {t:'Text C &middot; The Trouble with League Tables',p:['Few documents shape the choices of young people as powerfully as university league tables. Each year, millions of students and their parents consult them, and institutions devote considerable resources to climbing them. Yet the influence of these rankings far exceeds what their methods can justify.','Most rankings combine a handful of measurable indicators, such as research output, staff-to-student ratios and the opinions of academics surveyed at other institutions. The difficulty is that teaching quality, arguably the factor that matters most to undergraduates, is notoriously hard to quantify, and is therefore either ignored or represented by crude substitutes. A university can rise several places simply by hiring prolific researchers who rarely meet a student.','Defenders of league tables argue that some information is better than none, and that rankings have pushed universities to become more open about their performance. There is some truth in this. However, the problem lies less in the existence of rankings than in the way they are read. A difference of ten places near the top of a table often reflects statistical noise rather than any genuine difference in quality, yet it is routinely presented as decisive.','Perhaps more worrying is the effect on institutions themselves. When funding and reputation depend on a position in a table, universities have every incentive to pursue whatever the table rewards. Some have reportedly reduced the number of students they admit from disadvantaged backgrounds, whose results may lower average entry scores. If rankings are to remain, they should at the very least be accompanied by clear explanations of what they do not measure.']};
 const READ = [
- {x:'A',s:'Community gardens are usually run by people who live nearby.',o:TFNG,a:0},
- {x:'A',s:'Most community gardens only grow flowers.',o:TFNG,a:1},
- {x:'A',s:'Community gardens have reduced crime in several cities.',o:TFNG,a:2},
- {x:'A',s:'Some councils give land to groups that promise to care for it for a minimum period.',o:TFNG,a:0},
- {x:'B',s:'According to recent research, sleep&hellip;',o:['simply allows the brain to rest.','plays an active role in storing new information.','replaces the need for revision.','mainly affects physical health.'],a:1},
- {x:'B',s:'Students who slept after learning the words&hellip;',o:['learned the words more quickly.','found the words easier to pronounce.','remembered more words the next morning.','studied for a longer period.'],a:2},
- {x:'B',s:'The benefit of sleep was greatest for words that were&hellip;',o:['learned in the morning.','the most difficult.','the shortest.','already familiar.'],a:1},
- {x:'B',s:'Some educators now believe that&hellip;',o:['exams should take place in the morning.','students need less sleep before exams.','sleep may be better than late-night revision.','revision should always be done alone.'],a:2}
+ {x:'A',s:'Employees taking part in the trials were paid less than before.',o:TFNG,a:1},
+ {x:'A',s:'Staff were absent through illness less often during the trials.',o:TFNG,a:0},
+ {x:'A',s:'The companies in the trials were selected at random.',o:TFNG,a:1},
+ {x:'A',s:'Some employees worked longer hours on their four working days.',o:TFNG,a:2},
+ {x:'B',s:'What does the writer say about earlier views of sleep and learning?',o:['Scientists did not know that sleep was connected to learning.','Sleep was thought to play a less active role than it now appears to.','Sleep was believed to weaken newly learned information.','Researchers thought only dreaming affected memory.'],a:1},
+ {x:'B',s:'Compared with the students who stayed awake, those who slept&hellip;',o:['were given a longer list of words to learn.','learned the list faster the next morning.','could recall a greater number of the words.','found all of the words equally easy.'],a:2},
+ {x:'B',s:'According to researchers, the sleeping brain gives priority to memories that&hellip;',o:['have been repeated many times.','are weak or seem significant.','are connected to strong emotions.','were formed early in the day.'],a:1},
+ {x:'B',s:'What is the writer&rsquo;s main purpose in the final paragraph?',o:['to recommend that exams start later in the day','to report a practical conclusion some people have drawn from the research','to criticise teachers who encourage late-night revision','to explain how revision affects the quality of sleep'],a:1},
+ {x:'C',s:'University rankings have more influence than their methods deserve.',o:YNNG,a:0},
+ {x:'C',s:'Teaching quality can be measured accurately with the right indicators.',o:YNNG,a:1},
+ {x:'C',s:'Most students choose a university mainly because of its location.',o:YNNG,a:2},
+ {x:'C',s:'Small differences in position near the top of a table usually show real differences in quality.',o:YNNG,a:1},
+ {x:'C',s:'The writer mentions &ldquo;prolific researchers who rarely meet a student&rdquo; to show that&hellip;',o:['researchers are usually poor teachers.','a university&rsquo;s ranking can rise without any benefit to undergraduates.','universities should employ fewer researchers.','students prefer staff who are active in research.'],a:1},
+ {x:'C',s:'In the final paragraph, the writer recommends&hellip;',o:['abolishing league tables completely.','admitting more students from disadvantaged backgrounds.','making clear what rankings do not measure.','linking university funding to teaching quality.'],a:2}
 ];
 const L1 = [
  {s:'N',t:'Part one. You will hear a woman phoning a language school about an English course.',r:.95,p:1,g:700},
@@ -224,6 +237,14 @@ const L1 = [
  {s:'A',t:'Okay, no problem. And how much does it cost?',r:1,p:1.08,g:300},
  {s:'B',t:'It was two hundred and fifty pounds, but there&rsquo;s a special offer this month, so it&rsquo;s two hundred and fifteen pounds.',r:.97,p:1,g:300},
  {s:'A',t:'Two hundred and fifteen. Brilliant! Thank you so much.',r:1,p:1.18,g:200}
+];
+const L3 = [
+ {s:'N',t:'Part three. You will hear part of a university lecture about heat in cities.',r:.95,p:1,g:700},
+ {s:'B',t:'Good morning, everyone. Today I want to look at what&rsquo;s known as the urban heat island effect: the reason cities are often several degrees warmer than the countryside around them.',r:.97,p:1,g:350},
+ {s:'B',t:'Now, many people assume the main cause is traffic. And vehicles certainly do release heat. But the biggest factor is actually the materials we build with. Dark surfaces such as asphalt absorb sunlight during the day and release it slowly at night, which is why city nights stay so warm.',r:.97,p:1,g:400},
+ {s:'B',t:'So, what can be done? One option that has received a lot of attention is the green roof, covering roofs with plants. These work well, but they&rsquo;re expensive to install and to maintain. A much cheaper solution, and one that&rsquo;s spreading quickly in cities like Los Angeles, is simply painting roofs and roads white.',r:.97,p:1,g:400},
+ {s:'B',t:'Some early reports claimed that this lowered surface temperatures by fifteen degrees. In fact, the more reliable figure is about ten degrees, which is still remarkable for a coat of paint.',r:.96,p:1,g:400},
+ {s:'B',t:'Trees help too, of course, but they take years to have an effect. In Paris, the city has created what it calls &ldquo;cool islands&rdquo;: small parks and courtyards where people can shelter during heatwaves. Interestingly, the biggest benefit wasn&rsquo;t for young people, as you might expect, but for the elderly, who are most at risk from extreme heat.',r:.96,p:1,g:200}
 ];
 const L2 = [
  {s:'N',t:'Part two. You will hear part of a radio programme about why people put things off.',r:.95,p:1,g:700},
@@ -244,22 +265,28 @@ const LQ = [
  {k:'m',s:'According to Dr Hart, people mainly procrastinate because&hellip;',o:['they are lazy.','they want to avoid bad feelings.','they do not have enough time.','their tasks are too easy.'],a:1},
  {k:'m',s:'In his study, what helped people most?',o:['having more time','working in groups','making the first step very small','setting a strict deadline'],a:2},
  {k:'m',s:'What does he say about phones?',o:['They are the main cause of procrastination.','They make procrastination easier.','They help people organise their work.','They have no effect at all.'],a:1},
- {k:'m',s:'People who forgive themselves for procrastinating&hellip;',o:['procrastinate more often.','feel more anxious.','work more slowly.','procrastinate less later.'],a:3}
+ {k:'m',s:'People who forgive themselves for procrastinating&hellip;',o:['procrastinate more often.','feel more anxious.','work more slowly.','procrastinate less later.'],a:3},
+ {k:'g',l:'Main cause of the extra heat',pre:'the',suf:'used in roads and buildings',a:['materials','material','building materials']},
+ {k:'g',l:'Cheapest solution',pre:'painting roofs and roads',a:['white']},
+ {k:'g',l:'Fall in surface temperature (Los Angeles)',pre:'about',suf:'degrees',a:['10','ten']},
+ {k:'g',l:'Group helped most by Paris &ldquo;cool islands&rdquo;',pre:'the',a:['elderly','old','elderly people','old people','older people']}
 ];
-const WTASK = 'Some people prefer to study alone, while others prefer to study in a group. Which do you prefer, and why? Give reasons and examples from your own experience.';
+const WTASK = 'Some people believe that the main purpose of university is to prepare students for employment. Others think that universities should focus on knowledge for its own sake. Discuss both views and give your own opinion.';
 const SECS = [
- {id:'uoe',name:'Grammar &amp; Vocabulary',min:12,n:20},
- {id:'read',name:'Reading',min:12,n:8},
- {id:'listen',name:'Listening',min:10,n:8},
- {id:'write',name:'Writing',min:15,n:1},
- {id:'speak',name:'Speaking',min:9,n:4}
+ {id:'uoe',name:'Grammar &amp; Vocabulary',min:14,n:25},
+ {id:'read',name:'Reading',min:18,n:14},
+ {id:'listen',name:'Listening',min:14,n:12},
+ {id:'write',name:'Writing',min:20,n:1},
+ {id:'speak',name:'Speaking',min:12,n:6}
 ];
 const API = 'https://script.google.com/macros/s/AKfycbwEvtQ0aG15WxRfxZQ0cItoJkLkE_3FmCpJ4Ikw0DTGdDKMHiMZ8_xJeAs9GO-Vu0rY_A/exec';
 const SPQ = [
  {q:'Let&rsquo;s talk about where you live. Do you live in a house or a flat?',sec:30},
  {q:'What do you usually do at the weekend?',sec:30},
  {q:'Do you prefer studying in the morning or in the evening? Why?',sec:30},
- {q:'Describe a skill you would like to learn. You should say: what the skill is, why you want to learn it, how you would learn it, and explain how it would help you in the future.',sec:60,prep:45,card:true}
+ {q:'Describe a skill you would like to learn. You should say: what the skill is, why you want to learn it, how you would learn it, and explain how it would help you in the future.',sec:90,prep:60,card:true},
+ {q:'Let&rsquo;s talk about learning. Why do some adults find it harder to learn new skills than children do?',sec:45,p3:true},
+ {q:'Do you think schools should teach more practical skills, such as cooking or managing money? Why or why not?',sec:45,p3:true}
 ];
 let REC = [];
 const IDB={db:null,open(){return new Promise((res,rej)=>{if(this.db)return res(this.db);const q=indexedDB.open('elleader_rec',1);q.onupgradeneeded=()=>q.result.createObjectStore('rec');q.onsuccess=()=>{this.db=q.result;res(this.db)};q.onerror=()=>rej(q.error)})},
@@ -291,9 +318,9 @@ function welcome(){ secure(false); $('#tm').hidden=true;
  const resume = !!(S.name && !S.done && S.resumeFrom);
  if(S.done&&S.stage==='welcome'){S.stage='result';return render()}
  app.innerHTML=`<div class="grid2"><div class="card"><span class="kick">IELTS PREPARATION COURSE</span>
- <h1 class="big">Find your <em>level</em> in 50 minutes</h1>
+ <h1 class="big">Find your <em>level</em> in about 80 minutes</h1>
  <p class="lead">A short placement test that gives you a score out of 100, your CEFR level and an estimated IELTS band, so we can place you in the right group.</p>
- <div class="facts"><div class="fact"><b>5</b><span>short sections</span></div><div class="fact"><b>50</b><span>minutes in total</span></div><div class="fact"><b>A2&ndash;C1</b><span>CEFR levels</span></div></div>
+ <div class="facts"><div class="fact"><b>5</b><span>short sections</span></div><div class="fact"><b>80</b><span>minutes in total</span></div><div class="fact"><b>A2&ndash;C2</b><span>CEFR levels</span></div></div>
  <div class="note">Use headphones for Listening and allow your microphone for Speaking (Chrome on a laptop works best). Your answers are saved automatically: if you close the page or lose your connection, you can continue from where you stopped on this device.</div></div>
  <div class="card o"><h2 style="color:var(--td)">${resume?'Welcome back':'Before you start'}</h2>
  ${resume?`<p class="lead">Your answers are saved, ${esc(S.name)}. Continue from where you stopped.</p><div class="row" style="margin-top:14px"><button class="btn" id="cont">Continue the test</button><button class="btn g" id="newc">Start as a new candidate</button></div>`:
@@ -305,7 +332,7 @@ function welcome(){ secure(false); $('#tm').hidden=true;
  else $('#go').onclick=()=>{const n=$('#nm').value.trim(); if(!n){$('#nm').focus();$('#nm').style.borderColor='#e95e10';return} S.name=n;S.email=$('#em').value.trim();S.stage='intro';S.sec=0;save();render()};
 }
 function intro(){ secure(false); $('#tm').hidden=true; const s=SECS[S.sec];
- const d={uoe:'20 questions that get harder as you go. Choose the best answer for each gap.',read:'Two short texts with 8 questions. The text stays on screen next to the questions.',listen:'Two recordings with 8 questions. Each recording plays once. Read the questions before you press play.',write:'One short writing task. Write 120&ndash;150 words. It is marked automatically by AI using IELTS criteria.',speak:'Three short questions and one cue card, like IELTS Speaking. Each question is read aloud; you answer into your microphone. Your answers are assessed automatically by AI.'}[s.id];
+ const d={uoe:'25 questions that get harder as you go, from B1 to C2. Choose the best answer for each gap.',read:'Three texts with 14 questions, from everyday to academic. The text stays on screen next to the questions.',listen:'Three recordings with 12 questions: a phone call, a radio interview and a short lecture. Each recording plays once. Read the questions before you press play.',write:'One IELTS Task 2 style essay. Write 180&ndash;220 words. It is marked automatically by AI using IELTS criteria.',speak:'Three short questions, one cue card and two discussion questions, like IELTS Speaking Parts 1, 2 and 3. Each question is read aloud; you answer into your microphone. Your answers are assessed automatically by AI.'}[s.id];
  app.innerHTML=`<div class="card" style="max-width:720px;margin:auto;text-align:center"><span class="kick">SECTION ${S.sec+1} OF ${SECS.length}</span><h1 class="big">${s.name}</h1><p class="lead" style="margin:auto">${d}</p>
  <div class="facts" style="max-width:420px;margin:18px auto"><div class="fact"><b>${s.n}</b><span>${s.n>1?'questions':'task'}</span></div><div class="fact"><b>${s.min}</b><span>minutes</span></div></div>
  <button class="btn t" id="b">Start section ${S.sec+1}</button></div>`;
@@ -323,18 +350,20 @@ function test(){ secure(true); const s=SECS[S.sec]; startTimer(s.id);
  if(s.id==='uoe') return uoe(); if(s.id==='read') return reading(); if(s.id==='listen') return listening(); if(s.id==='write') return writing(); return speakSec(); }
 function nav(prev,nextLabel,onPrev,onNext,info){ return `<div class="nav">${prev?`<button class="btn g" id="pv">Previous</button>`:'<span></span>'}<span class="pg">${info||''}</span><button class="btn" id="nx">${nextLabel}</button></div>` }
 function confirmBox(msg,yes){ const d=document.createElement('div');d.className='veil on';d.innerHTML=`<div class="card" style="color:var(--ink);max-width:460px"><h3 style="color:var(--td);font-size:22px;margin-bottom:8px">Finish this section?</h3><p>${msg}</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" id="cn">Go back</button><button class="btn" id="ok">Yes, finish</button></div></div>`;document.body.appendChild(d);d.querySelector('#cn').onclick=()=>d.remove();d.querySelector('#ok').onclick=()=>{d.remove();yes()} }
-function uoe(){ const per=5,pages=4,p=S.page; const items=UOE.slice(p*per,p*per+per);
- app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 1 &middot; GRAMMAR &amp; VOCABULARY</span><h2>Choose the best answer</h2><p>Questions ${p*per+1}&ndash;${p*per+per} of 20</p></div></div>`+
+function uoe(){ const per=5,pages=5,p=S.page; const items=UOE.slice(p*per,p*per+per);
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 1 &middot; GRAMMAR &amp; VOCABULARY</span><h2>Choose the best answer</h2><p>Questions ${p*per+1}&ndash;${p*per+per} of 25</p></div></div>`+
  items.map((q,k)=>{const i=p*per+k;return `<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q[0].replace('___','<b style="color:var(--o)">_____</b>')}</span></div><div class="ops">${opt('uoe',i,q[1])}</div></div>`}).join('')+nav(p>0,p<pages-1?'Next':'Finish section','','',`Page ${p+1} / ${pages}`);
  bindOps(); if(p>0)$('#pv').onclick=()=>{S.page--;save();render()};
- $('#nx').onclick=()=>{ if(p<pages-1){S.page++;save();render()} else { const miss=20-Object.keys(S.ans.uoe).length; confirmBox(miss?`You have ${miss} unanswered question(s).`:'You can&rsquo;t come back to this section.',finishSec) } };
+ $('#nx').onclick=()=>{ if(p<pages-1){S.page++;save();render()} else { const miss=UOE.length-Object.keys(S.ans.uoe).length; confirmBox(miss?`You have ${miss} unanswered question(s).`:'You can&rsquo;t come back to this section.',finishSec) } };
 }
-function reading(){ const p=S.page, T=p===0?TXT_A:TXT_B, qs=READ.map((q,i)=>[q,i]).filter(([q])=>q.x===(p===0?'A':'B'));
- app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 2 &middot; READING</span><h2>${p===0?'Text A':'Text B'}</h2><p>${p===0?'Questions 1&ndash;4: Do the statements agree with the text? Choose TRUE, FALSE or NOT GIVEN.':'Questions 5&ndash;8: Choose the correct answer.'}</p></div></div>
+function reading(){ const p=S.page, T=[TXT_A,TXT_B,TXT_C][p], X='ABC'[p], qs=READ.map((q,i)=>[q,i]).filter(([q])=>q.x===X);
+ const first=qs[0][1]+1, last=qs[qs.length-1][1]+1;
+ const ins=['Do the statements agree with the text? Choose TRUE, FALSE or NOT GIVEN.','Choose the correct answer.','Questions '+first+'&ndash;'+(first+3)+': Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN. Questions '+(first+4)+'&ndash;'+last+': Choose the correct answer.'][p];
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 2 &middot; READING</span><h2>Text ${X}</h2><p>${p<2?`Questions ${first}&ndash;${last}: `:''}${ins}</p></div></div>
  <div class="split"><div class="text"><h3>${T.t}</h3>${T.p.map(x=>`<p>${x}</p>`).join('')}</div><div>`+
- qs.map(([q,i])=>`<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q.s}</span></div><div class="ops">${opt('read',i,q.o)}</div></div>`).join('')+`</div></div>`+nav(p>0,p===0?'Next text':'Finish section','','',`Text ${p+1} / 2`);
+ qs.map(([q,i])=>`<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q.s}</span></div><div class="ops">${opt('read',i,q.o)}</div></div>`).join('')+`</div></div>`+nav(p>0,p<2?'Next text':'Finish section','','',`Text ${p+1} / 3`);
  bindOps(); if(p>0)$('#pv').onclick=()=>{S.page--;save();render()};
- $('#nx').onclick=()=>{ if(p===0){S.page=1;save();render()} else { const miss=8-Object.keys(S.ans.read).length; confirmBox(miss?`You have ${miss} unanswered question(s).`:'You can&rsquo;t come back to this section.',finishSec) } };
+ $('#nx').onclick=()=>{ if(p<2){S.page++;save();render()} else { const miss=READ.length-Object.keys(S.ans.read).length; confirmBox(miss?`You have ${miss} unanswered question(s).`:'You can&rsquo;t come back to this section.',finishSec) } };
 }
 /* ---------- audio ---------- */
 let tts=null, voices=[], vA=null, vB=null, vN=null, speaking=false;
@@ -356,30 +385,30 @@ async function play(lines,onEnd){ speaking=true;
   const l=lines[i++]; const u=new SpeechSynthesisUtterance(plain(l.t)); const v=l.s==='A'?vA:l.s==='B'?vB:vN; if(v){u.voice=v;u.lang=v.lang}
   u.rate=l.r*(l.s==='N'?.95:1); u.pitch=v===vB&&vA===vB?(l.s==='B'?.75:1.35):l.p; u.onend=()=>setTimeout(next,l.g||300); u.onerror=()=>setTimeout(next,200); speechSynthesis.speak(u) };
  speechSynthesis.cancel(); setTimeout(next,250); }
-function listening(){ const p=S.page, L=p===0?L1:L2, key='l'+p, qs=LQ.map((q,i)=>[q,i]).filter(([q,i])=>p===0?i<4:i>=4);
+function listening(){ const p=S.page, L=[L1,L2,L3][p], key='l'+p, qs=LQ.map((q,i)=>[q,i]).filter(([q,i])=>i>=p*4&&i<p*4+4), gapP=p!==1;
  const used=S.played[key]||0;
- app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 3 &middot; LISTENING</span><h2>${p===0?'Part 1 &middot; A phone call':'Part 2 &middot; A radio interview'}</h2><p>${p===0?'Questions 1&ndash;4: Write ONE WORD AND/OR A NUMBER for each answer.':'Questions 5&ndash;8: Choose the correct answer.'}</p></div></div>
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 3 &middot; LISTENING</span><h2>${['Part 1 &middot; A phone call','Part 2 &middot; A radio interview','Part 3 &middot; A lecture'][p]}</h2><p>Questions ${p*4+1}&ndash;${p*4+4}: ${gapP?'Write ONE WORD AND/OR A NUMBER for each answer.':'Choose the correct answer.'}</p></div></div>
  <div class="player" id="pl"><button class="pb" id="pb" aria-label="Play recording"${used>=1?' disabled':''}>&#9654;</button><div class="pi"><b id="ps">${used>=1?'Recording played':'Read the questions, then press play'}</b><span>The recording plays once. Use headphones.</span>
  ${tts?'':`<div class="vs"><label>Speaker 1 <select id="sa"></select></label><label>Speaker 2 <select id="sb"></select></label></div>`}</div><div class="wave">${'<i></i>'.repeat(9)}</div></div>
  ${used>=1&&!S.played[key+'r']?`<p style="font-size:13.5px;color:var(--mut);margin:-6px 0 14px">Audio problem? <button class="btn g" id="rp" style="min-height:36px;padding:6px 14px;font-size:13.5px">Play again (once only)</button></p>`:''}`+
- (p===0?`<div class="form"><h3>Westbridge Language School &middot; Booking form</h3>`+qs.map(([q,i])=>`<div class="fr"><b>${i+1}. ${q.l}</b><div>${q.pre?q.pre+' ':''}<input class="gap" data-i="${i}" type="text" autocomplete="off" spellcheck="false" value="${esc(S.ans.listen[i]??'')}">${q.suf?' '+q.suf:''}</div></div>`).join('')+'</div>'
- : qs.map(([q,i])=>`<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q.s}</span></div><div class="ops">${opt('listen',i,q.o)}</div></div>`).join(''))+nav(false,p===0?'Next part':'Finish section','','',`Part ${p+1} / 2`);
+ (gapP?`<div class="form"><h3>${p===0?'Westbridge Language School &middot; Booking form':'Lecture notes &middot; Cooling our cities'}</h3>`+qs.map(([q,i])=>`<div class="fr"><b>${i+1}. ${q.l}</b><div>${q.pre?q.pre+' ':''}<input class="gap" data-i="${i}" type="text" autocomplete="off" spellcheck="false" value="${esc(S.ans.listen[i]??'')}">${q.suf?' '+q.suf:''}</div></div>`).join('')+'</div>'
+ : qs.map(([q,i])=>`<div class="q"><div class="st"><span class="n">${i+1}</span><span>${q.s}</span></div><div class="ops">${opt('listen',i,q.o)}</div></div>`).join(''))+nav(false,p<2?'Next part':'Finish section','','',`Part ${p+1} / 3`);
  fillSel(); bindOps();
  app.querySelectorAll('.gap').forEach(g=>g.oninput=()=>{S.ans.listen[g.dataset.i]=g.value;save()});
  const sa=$('#sa'),sb=$('#sb'); if(sa)sa.onchange=()=>{vA=voices[+sa.value]}; if(sb)sb.onchange=()=>{vB=voices[+sb.value]};
  const go=(flag)=>{ S.played[flag]=1; save(); $('#pb').disabled=true; $('#pl').classList.add('playing'); $('#ps').textContent='Playing&hellip;'.replace('&hellip;','…');
   play(L,(fail)=>{ $('#pl')&&$('#pl').classList.remove('playing'); if($('#ps'))$('#ps').textContent=fail?'Audio is not available in this browser':'Recording finished'; if(fail){S.played[flag]=0;save()} }) };
  $('#pb').onclick=()=>go(key); const rp=$('#rp'); if(rp) rp.onclick=()=>{rp.parentNode.remove();go(key+'r')};
- $('#nx').onclick=()=>{ speechStop(); if(p===0){S.page=1;save();render()} else confirmBox('You can&rsquo;t come back to this section.',finishSec) };
+ $('#nx').onclick=()=>{ speechStop(); if(p<2){S.page++;save();render()} else confirmBox('You can&rsquo;t come back to this section.',finishSec) };
 }
 function words(t){return (t.trim().match(/\S+/g)||[]).length}
-function writing(){ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 4 &middot; WRITING</span><h2>Write 120&ndash;150 words</h2><p>Your answer will be marked automatically by AI.</p></div></div>
- <div class="split"><div class="text" style="position:static;max-height:none"><h3>Your task</h3><p style="font-size:17px">${WTASK}</p><div class="note" style="margin-top:12px">Plan for 2 minutes. Give your opinion, two reasons and one example. Check your grammar and spelling at the end.</div></div>
+function writing(){ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 4 &middot; WRITING</span><h2>Write 180&ndash;220 words</h2><p>Your answer will be marked automatically by AI.</p></div></div>
+ <div class="split"><div class="text" style="position:static;max-height:none"><h3>Your task</h3><p style="font-size:17px">${WTASK}</p><div class="note" style="margin-top:12px">Plan for 3 minutes. Write an introduction, one paragraph for each view, and a conclusion with your opinion. Check your grammar and spelling at the end.</div></div>
  <div class="q"><textarea id="wt" spellcheck="false" placeholder="Start writing here&hellip;">${esc(S.write)}</textarea><p>Word count: <span class="wc" id="wc">0</span></p></div></div>`+nav(false,'Finish the test','','','');
- const wt=$('#wt'), wc=$('#wc'); const upd=()=>{const n=words(wt.value);wc.textContent=n;wc.classList.toggle('ok',n>=120)}; upd();
+ const wt=$('#wt'), wc=$('#wc'); const upd=()=>{const n=words(wt.value);wc.textContent=n;wc.classList.toggle('ok',n>=180)}; upd();
  ['paste','drop'].forEach(e=>wt.addEventListener(e,ev=>ev.preventDefault()));
  wt.oninput=()=>{S.write=wt.value;upd();save()};
- $('#nx').onclick=()=>confirmBox(words(wt.value)<120?`Your answer has ${words(wt.value)} words (minimum 120). Finish anyway?`:'Submit your writing and see your result.',finishSec);
+ $('#nx').onclick=()=>confirmBox(words(wt.value)<180?`Your answer has ${words(wt.value)} words (minimum 180). Finish anyway?`:'Submit your writing and see your result.',finishSec);
 }
 
 /* ---------- speaking ---------- */
@@ -390,7 +419,7 @@ function stopRec(){ clearInterval(spTimer); try{ if(rec&&rec.state!=='inactive')
 function say(t){ return new Promise(res=>{ if(!('speechSynthesis' in window))return res(); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain(t)); const v=vN||vB||vA; if(v){u.voice=v;u.lang=v.lang} u.rate=.95; u.pitch=1; u.onend=res; u.onerror=res; speechSynthesis.speak(u); setTimeout(res,20000) }) }
 function speakSec(){ const i=S.page, q=SPQ[i];
  if(i>=SPQ.length){ return finishSec() }
- app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 5 &middot; SPEAKING</span><h2>${q.card?'Part 2 &middot; Cue card':'Part 1 &middot; Question '+(i+1)+' of 3'}</h2><p>${q.card?`You have ${q.prep} seconds to prepare, then speak for up to 1 minute.`:'Answer in 2&ndash;3 sentences (about 20&ndash;30 seconds).'}</p></div></div>
+ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 5 &middot; SPEAKING</span><h2>${q.card?'Part 2 &middot; Cue card':q.p3?'Part 3 &middot; Discussion '+(i-3)+' of 2':'Part 1 &middot; Question '+(i+1)+' of 3'}</h2><p>${q.card?`You have ${q.prep} seconds to prepare, then speak for 1&ndash;1.5 minutes.`:q.p3?'Give a full answer: your opinion, a reason and an example (about 40 seconds).':'Answer in 2&ndash;3 sentences (about 20&ndash;30 seconds).'}</p></div></div>
  <div class="card" style="max-width:760px;margin:auto;text-align:center"><p style="font-size:${q.card?'19':'22'}px;font-weight:700;color:var(--td);line-height:1.45">${q.card?q.q.replace('You should say:','<br><span style=\'font-weight:600;color:var(--mut);font-size:16px\'>You should say:</span>').replace(/, (why|how|and explain)/g,'<br>&middot; $1').replace('say: what','say:<br>&middot; what'):q.q}</p>
  <div class="player" style="justify-content:center;margin-top:16px" id="pl"><div class="pi" style="flex:none;text-align:center"><b id="ps">Listen to the examiner&hellip;</b><span id="pt" style="font-size:30px;font-weight:800;color:#fff;display:block">&nbsp;</span></div><div class="wave">${'<i></i>'.repeat(9)}</div></div>
  <button class="btn" id="dn" disabled>Finish my answer</button></div>`;
@@ -403,7 +432,7 @@ function speakSec(){ const i=S.page, q=SPQ[i];
   rec.onstop=()=>{ REC[i]=new Blob(chunks,{type:rec.mimeType||m||'audio/webm'}); IDB.put(i,REC[i]); pl.classList.remove('playing'); next() };
   rec.start(); pl.classList.add('playing'); dn.disabled=false; count(q.sec,'Recording&hellip; speak now'.replace('&hellip;','…'),()=>stopRec()) };
  dn.onclick=()=>{ dn.disabled=true; stopRec() };
- (async()=>{ await say(q.card?'Now, part two. I am going to give you a topic. '+q.q+' You have '+q.prep+' seconds to prepare.':q.q);
+ (async()=>{ await say(q.card?'Now, part two. I am going to give you a topic. '+q.q+' You have '+q.prep+' seconds to prepare.':(q.p3&&i===4?'Now, part three. ':'')+q.q);
    if(q.card){ count(q.prep,'Prepare your answer',()=>{ say('All right. Please start speaking now.').then(record) }) } else record(); })();
 }
 function b64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=rej; r.readAsDataURL(blob) }) }
@@ -414,7 +443,7 @@ async function assess(){ secure(false); $('#tm').hidden=true; try{stream&&stream
  <div style="text-align:left;max-width:360px;margin:20px auto">${steps.map((t,k)=>`<p id="as${k}" style="font-weight:600;color:var(--mut);margin:10px 0">&#9675; ${t}</p>`).join('')}</div></div>`;
  const mark=(k,st)=>{ const e=$('#as'+k); if(e){ e.innerHTML=(st==='ok'?'&#10003; ':st==='run'?'&#9203; ':'&#9888; ')+steps[k]+(st==='fail'?' (will retry)':''); e.style.color=st==='ok'?'#0a8a66':st==='run'?'#e95e10':'#b26a0a' } };
  const tryTwice=async f=>{ const waits=[4000,15000]; for(let k=0;;k++){ try{ return await f() }catch(e){ if(k>=waits.length) throw e; await new Promise(r=>setTimeout(r,waits[k])) } } };
- if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',name:S.name,email:S.email,task:plain(WTASK),text:S.write})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
+ if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',name:S.name,email:S.email,task:plain(WTASK),text:S.write,len:'180-220',min:180})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
  if(!S.sAI){ mark(1,'run'); try{ if(!REC.some(Boolean)) REC=await IDB.all(); const audio=[]; for(const b of REC){ audio.push(b?{mime:(b.type||'audio/webm').split(';')[0],data:await b64(b)}:null) }
    if(!audio.some(Boolean)) throw new Error('no audio');
    S.sAI=await tryTwice(()=>post({action:'speaking',name:S.name,email:S.email,questions:SPQ.map(x=>plain(x.q)),audio})); save(); mark(1,'ok') }catch(e){ mark(1,'fail') } } else mark(1,'ok');
@@ -430,21 +459,22 @@ function saveSheet(){ try{ const R=score(), w=S.wAI||{}, sp=S.sAI||{}, sig=[S.na
 
 /* ---------- result ---------- */
 function score(){ const u=UOE.map((q,i)=>S.ans.uoe[i]===q[2]?1:0), r=READ.map((q,i)=>S.ans.read[i]===q.a?1:0);
- const l=LQ.map((q,i)=>q.k==='g'?(q.a.includes(String(S.ans.listen[i]??'').trim().toLowerCase().replace(/[£.,]/g,'').replace(/\s+/g,' ').replace(/^march /,''))?1:0):(S.ans.listen[i]===q.a?1:0));
+ const l=LQ.map((q,i)=>q.k==='g'?(q.a.includes(String(S.ans.listen[i]??'').trim().toLowerCase().replace(/[£.,]/g,'').replace(/\s+/g,' ').replace(/^march /,'').replace(/^the /,''))?1:0):(S.ans.listen[i]===q.a?1:0));
  const lev=LV.map((_,k)=>u.filter((x,i)=>UOE[i][3]===k&&x).length);
  const sum=a=>a.reduce((x,y)=>x+y,0); const us=sum(u),rs=sum(r),ls=sum(l);
  const wb=S.wAI?Number(S.wAI.band)||0:null, sb=S.sAI?Number(S.sAI.band)||0:null;
- const obj=us/20*25+rs/8*15+ls/8*20; let pct;
- if(wb!=null&&sb!=null) pct=Math.round(obj+wb/9*20+sb/9*20); else if(wb!=null) pct=Math.round((obj+wb/9*20)/80*100); else if(sb!=null) pct=Math.round((obj+sb/9*20)/80*100); else pct=Math.round(obj/60*100);
- let cefr,band,course; if(pct<35){cefr='A2';band='3.5 &ndash; 4.0';course='General English (pre-IELTS) first, to build a strong B1 base'}
- else if(pct<55){cefr='B1';band='4.5 &ndash; 5.0';course='IELTS Foundation: skills and language for Band 5.5&ndash;6.0'}
- else if(pct<65){cefr='B2';band='5.5 &ndash; 6.0';course='IELTS Preparation: the main course, targeting Band 6.5'}
- else if(pct<75){cefr='B2+';band='6.0 &ndash; 6.5';course='IELTS Preparation: the main course, targeting Band 7.0'}
- else if(pct<90){cefr='C1';band='7.0 &ndash; 7.5';course='IELTS Intensive: exam strategies and full mock tests'}
- else {cefr='C1+';band='8.0+';course='Exam practice: mock tests with examiner feedback'}
+ const nu=UOE.length, nr=READ.length, nl=LQ.length;
+ const obj=us/nu*20+rs/nr*15+ls/nl*15; let pct;
+ if(wb!=null&&sb!=null) pct=Math.round(obj+wb/9*25+sb/9*25); else if(wb!=null) pct=Math.round((obj+wb/9*25)/75*100); else if(sb!=null) pct=Math.round((obj+sb/9*25)/75*100); else pct=Math.round(obj/50*100);
+ const LEVS=[[0,'A2','3.5 &ndash; 4.0','General English (pre-IELTS) first, to build a strong B1 base'],[35,'B1','4.5 &ndash; 5.0','IELTS Foundation: skills and language for Band 5.5&ndash;6.0'],[52,'B2','5.5 &ndash; 6.0','IELTS Preparation: the main course, targeting Band 6.5'],[64,'B2+','6.0 &ndash; 6.5','IELTS Preparation: the main course, targeting Band 7.0'],[76,'C1','7.0 &ndash; 7.5','IELTS Intensive: exam strategies and full mock tests'],[90,'C1+','8.0+','Exam practice: mock tests with examiner feedback']];
+ let k=0; LEVS.forEach((x,j)=>{ if(pct>=x[0]) k=j });
+ /* C1 and above only when the AI-marked productive skills confirm it */
+ const prod=(wb!=null&&sb!=null)?Math.min(wb,sb):null; let capped=false;
+ if(k>=4&&(prod==null||prod<6.5)){ k=3; capped=true } if(k===5&&prod<7.5){ k=4; capped=true }
+ const cefr=LEVS[k][1], band=LEVS[k][2], course=LEVS[k][3];
  let hi=-1; lev.forEach((v,k)=>{if(v>=3)hi=k}); const cons=Math.abs((hi<0?0:hi)-LV.indexOf(cefr.replace('+','')))<=1;
- return {us,rs,ls,pct,cefr,band,course,lev,cons,wb,sb} }
-function lvlOf(p){ return p<40?['A2','4.0']:p<60?['B1','4.5 &ndash; 5.0']:p<75?['B2','5.5 &ndash; 6.5']:p<90?['C1','7.0 &ndash; 7.5']:['C1+','8.0+'] }
+ return {us,rs,ls,pct,cefr,band,course,lev,cons,wb,sb,capped,prov:(wb==null||sb==null)} }
+function lvlOf(p){ return p<40?['A2','4.0']:p<60?['B1','4.5 &ndash; 5.0']:p<75?['B2','5.5 &ndash; 6.0']:p<90?['B2+','6.5 &ndash; 7.0']:['C1','7.0 &ndash; 7.5'] }
 function bandLvl(b){ return b<3?'A1':b<4?'A2':b<5.5?'B1':b<7?'B2':b<8.5?'C1':'C2' }
 const OBJFB={
  uoe:['Focus on basic tenses, articles and everyday vocabulary.','Good everyday grammar. Work on perfect tenses, passives and word forms.','Solid range. Work on complex structures and precise collocations.','Strong control of advanced grammar and vocabulary.','Excellent, near-native accuracy.'],
@@ -453,11 +483,11 @@ const OBJFB={
 function result(){ secure(false); $('#tm').hidden=true; speechStop(); const R=score(), deg=R.pct/100*360;
  const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
  const idx=p=>p<40?0:p<60?1:p<75?2:p<90?3:4;
- const obj=[['Grammar &amp; Vocabulary','uoe',R.us,20],['Reading','read',R.rs,8],['Listening','listen',R.ls,8]].map(([n,k,v,m])=>{ const p=Math.round(v/m*100), L=lvlOf(p);
+ const obj=[['Grammar &amp; Vocabulary','uoe',R.us,UOE.length],['Reading','read',R.rs,READ.length],['Listening','listen',R.ls,LQ.length]].map(([n,k,v,m])=>{ const p=Math.round(v/m*100), L=lvlOf(p);
   return `<div class="sk"><div class="skh"><b>${n}</b><span class="skc">${L[0]}</span></div>
   <div class="skn"><strong>${v}<small>/${m}</small></strong><em>IELTS &asymp; ${L[1]}</em></div>
   <div class="tr"><i style="width:${p}%"></i></div>
-  ${k==='uoe'?`<div class="lvm">${LV.map((l,j)=>`<span class="${R.lev[j]>=3?'p':''}">${l} ${R.lev[j]}/5</span>`).join('')}</div>`:''}
+  ${k==='uoe'?`<div class="lvm">${LV.map((l,j)=>!UOE.some(q=>q[3]===j)?'':`<span class="${R.lev[j]>=3?'p':''}">${l} ${R.lev[j]}/${UOE.filter(q=>q[3]===j).length}</span>`).join('')}</div>`:''}
   <p>${OBJFB[k][idx(p)]}</p></div>` }).join('');
  const ai=[['Writing',S.wAI,['TR','CC','LR','GRA'],['Task','Coherence','Vocab','Grammar']],['Speaking',S.sAI,['FC','LR','GRA','P'],['Fluency','Vocab','Grammar','Pronun.']]].map(([n,a,k,l])=>{
   if(!a) return `<div class="sk pend"><div class="skh"><b>${n}</b><span class="skc">&ndash;</span></div><p>The AI examiner could not mark this part (connection problem).</p><button class="btn t sm" data-retry="1">Try again</button></div>`;
@@ -471,7 +501,7 @@ function result(){ secure(false); $('#tm').hidden=true; speechStop(); const R=sc
  <div class="rh"><img src="${document.querySelector('.lg img').src}" alt="EL-LEADER Training Academy"><div><span class="kick">PLACEMENT TEST REPORT</span><h2>${esc(S.name)}</h2><p>${date} &middot; IELTS Preparation</p></div></div>
  <div class="rtop"><div class="ring" style="background:conic-gradient(var(--o) 0 ${deg}deg,#d7ecea ${deg}deg 360deg)"><div><b>${R.pct}</b><span>TOTAL / 100</span></div></div>
  <div class="badges"><div class="bd t"><small>OVERALL CEFR LEVEL</small><b>${R.cefr}</b></div><div class="bd"><small>ESTIMATED IELTS BAND</small><b style="font-size:22px">${R.band}</b></div>
- <div class="rec" style="grid-column:1/-1;margin-top:4px"><b>Recommended course:</b> ${R.course}.</div></div></div>
+ <div class="rec" style="grid-column:1/-1;margin-top:4px"><b>Recommended course:</b> ${R.course}.${R.prov?' <i>Provisional: Writing and Speaking are not marked yet.</i>':''}</div></div></div>
  <div class="skills">${obj}${ai}</div>
  <p class="foot">Take a screenshot of this report and send it to your trainer. The IELTS band is an estimate from this placement test, not an official IELTS score.</p></div>
  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn g" id="nw">New candidate</button></div>`;
