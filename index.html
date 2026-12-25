@@ -273,10 +273,10 @@ const LQ = [
 ];
 const WTASK = 'Some people believe that the main purpose of university is to prepare students for employment. Others think that universities should focus on knowledge for its own sake. Discuss both views and give your own opinion.';
 const SECS = [
- {id:'uoe',name:'Grammar &amp; Vocabulary',min:14,n:25},
+ {id:'uoe',name:'Grammar &amp; Vocabulary',min:12,n:25},
  {id:'read',name:'Reading',min:18,n:14},
  {id:'listen',name:'Listening',min:14,n:12},
- {id:'write',name:'Writing',min:20,n:1},
+ {id:'write',name:'Writing',min:14,n:1},
  {id:'speak',name:'Speaking',min:12,n:6}
 ];
 const API = 'https://script.google.com/macros/s/AKfycbwEvtQ0aG15WxRfxZQ0cItoJkLkE_3FmCpJ4Ikw0DTGdDKMHiMZ8_xJeAs9GO-Vu0rY_A/exec';
@@ -318,9 +318,9 @@ function welcome(){ secure(false); $('#tm').hidden=true;
  const resume = !!(S.name && !S.done && S.resumeFrom);
  if(S.done&&S.stage==='welcome'){S.stage='result';return render()}
  app.innerHTML=`<div class="grid2"><div class="card"><span class="kick">IELTS PREPARATION COURSE</span>
- <h1 class="big">Find your <em>level</em> in about 80 minutes</h1>
+ <h1 class="big">Find your <em>level</em> in about 70 minutes</h1>
  <p class="lead">A short placement test that gives you a score out of 100, your CEFR level and an estimated IELTS band, so we can place you in the right group.</p>
- <div class="facts"><div class="fact"><b>5</b><span>short sections</span></div><div class="fact"><b>80</b><span>minutes in total</span></div><div class="fact"><b>A2&ndash;C2</b><span>CEFR levels</span></div></div>
+ <div class="facts"><div class="fact"><b>5</b><span>short sections</span></div><div class="fact"><b>70</b><span>minutes in total</span></div><div class="fact"><b>A2&ndash;C2</b><span>CEFR levels</span></div></div>
  <div class="note">Use headphones for Listening and allow your microphone for Speaking (Chrome on a laptop works best). Your answers are saved automatically: if you close the page or lose your connection, you can continue from where you stopped on this device.</div></div>
  <div class="card o"><h2 style="color:var(--td)">${resume?'Welcome back':'Before you start'}</h2>
  ${resume?`<p class="lead">Your answers are saved, ${esc(S.name)}. Continue from where you stopped.</p><div class="row" style="margin-top:14px"><button class="btn" id="cont">Continue the test</button><button class="btn g" id="newc">Start as a new candidate</button></div>`:
@@ -332,7 +332,7 @@ function welcome(){ secure(false); $('#tm').hidden=true;
  else $('#go').onclick=()=>{const n=$('#nm').value.trim(); if(!n){$('#nm').focus();$('#nm').style.borderColor='#e95e10';return} S.name=n;S.email=$('#em').value.trim();S.stage='intro';S.sec=0;save();render()};
 }
 function intro(){ secure(false); $('#tm').hidden=true; const s=SECS[S.sec];
- const d={uoe:'25 questions that get harder as you go, from B1 to C2. Choose the best answer for each gap.',read:'Three texts with 14 questions, from everyday to academic. The text stays on screen next to the questions.',listen:'Three recordings with 12 questions: a phone call, a radio interview and a short lecture. Each recording plays once. Read the questions before you press play.',write:'One IELTS Task 2 style essay. Write 180&ndash;220 words. It is marked automatically by AI using IELTS criteria.',speak:'Three short questions, one cue card and two discussion questions, like IELTS Speaking Parts 1, 2 and 3. Each question is read aloud; you answer into your microphone. Your answers are assessed automatically by AI.'}[s.id];
+ const d={uoe:'25 questions that get harder as you go, from B1 to C2. Choose the best answer for each gap.',read:'Three texts with 14 questions, from everyday to academic. The text stays on screen next to the questions.',listen:'Three recordings with 12 questions: a phone call, a radio interview and a short lecture. Each recording plays once. Read the questions before you press play.',write:'One IELTS Task 2 style essay. Write 130&ndash;160 words. It is marked automatically by AI using IELTS criteria.',speak:'Three short questions, one cue card and two discussion questions, like IELTS Speaking Parts 1, 2 and 3. Each question is read aloud; you answer into your microphone. Your answers are assessed automatically by AI.'}[s.id];
  app.innerHTML=`<div class="card" style="max-width:720px;margin:auto;text-align:center"><span class="kick">SECTION ${S.sec+1} OF ${SECS.length}</span><h1 class="big">${s.name}</h1><p class="lead" style="margin:auto">${d}</p>
  <div class="facts" style="max-width:420px;margin:18px auto"><div class="fact"><b>${s.n}</b><span>${s.n>1?'questions':'task'}</span></div><div class="fact"><b>${s.min}</b><span>minutes</span></div></div>
  <button class="btn t" id="b">Start section ${S.sec+1}</button></div>`;
@@ -402,13 +402,13 @@ function listening(){ const p=S.page, L=[L1,L2,L3][p], key='l'+p, qs=LQ.map((q,i
  $('#nx').onclick=()=>{ speechStop(); if(p<2){S.page++;save();render()} else confirmBox('You can&rsquo;t come back to this section.',finishSec) };
 }
 function words(t){return (t.trim().match(/\S+/g)||[]).length}
-function writing(){ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 4 &middot; WRITING</span><h2>Write 180&ndash;220 words</h2><p>Your answer will be marked automatically by AI.</p></div></div>
- <div class="split"><div class="text" style="position:static;max-height:none"><h3>Your task</h3><p style="font-size:17px">${WTASK}</p><div class="note" style="margin-top:12px">Plan for 3 minutes. Write an introduction, one paragraph for each view, and a conclusion with your opinion. Check your grammar and spelling at the end.</div></div>
+function writing(){ app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 4 &middot; WRITING</span><h2>Write 130&ndash;160 words</h2><p>Your answer will be marked automatically by AI.</p></div></div>
+ <div class="split"><div class="text" style="position:static;max-height:none"><h3>Your task</h3><p style="font-size:17px">${WTASK}</p><div class="note" style="margin-top:12px">Plan for 2 minutes. Write an introduction, one paragraph for each view, and a conclusion with your opinion. Check your grammar and spelling at the end.</div></div>
  <div class="q"><textarea id="wt" spellcheck="false" placeholder="Start writing here&hellip;">${esc(S.write)}</textarea><p>Word count: <span class="wc" id="wc">0</span></p></div></div>`+nav(false,'Finish the test','','','');
  const wt=$('#wt'), wc=$('#wc'); const upd=()=>{const n=words(wt.value);wc.textContent=n;wc.classList.toggle('ok',n>=180)}; upd();
  ['paste','drop'].forEach(e=>wt.addEventListener(e,ev=>ev.preventDefault()));
  wt.oninput=()=>{S.write=wt.value;upd();save()};
- $('#nx').onclick=()=>confirmBox(words(wt.value)<180?`Your answer has ${words(wt.value)} words (minimum 180). Finish anyway?`:'Submit your writing and see your result.',finishSec);
+ $('#nx').onclick=()=>confirmBox(words(wt.value)<130?`Your answer has ${words(wt.value)} words (minimum 130). Finish anyway?`:'Submit your writing and see your result.',finishSec);
 }
 
 /* ---------- speaking ---------- */
@@ -443,7 +443,7 @@ async function assess(){ secure(false); $('#tm').hidden=true; try{stream&&stream
  <div style="text-align:left;max-width:360px;margin:20px auto">${steps.map((t,k)=>`<p id="as${k}" style="font-weight:600;color:var(--mut);margin:10px 0">&#9675; ${t}</p>`).join('')}</div></div>`;
  const mark=(k,st)=>{ const e=$('#as'+k); if(e){ e.innerHTML=(st==='ok'?'&#10003; ':st==='run'?'&#9203; ':'&#9888; ')+steps[k]+(st==='fail'?' (will retry)':''); e.style.color=st==='ok'?'#0a8a66':st==='run'?'#e95e10':'#b26a0a' } };
  const tryTwice=async f=>{ const waits=[4000,15000]; for(let k=0;;k++){ try{ return await f() }catch(e){ if(k>=waits.length) throw e; await new Promise(r=>setTimeout(r,waits[k])) } } };
- if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',name:S.name,email:S.email,task:plain(WTASK),text:S.write,len:'180-220',min:180})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
+ if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',name:S.name,email:S.email,task:plain(WTASK),text:S.write,len:'130-160',min:130})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
  if(!S.sAI){ mark(1,'run'); try{ if(!REC.some(Boolean)) REC=await IDB.all(); const audio=[]; for(const b of REC){ audio.push(b?{mime:(b.type||'audio/webm').split(';')[0],data:await b64(b)}:null) }
    if(!audio.some(Boolean)) throw new Error('no audio');
    S.sAI=await tryTwice(()=>post({action:'speaking',name:S.name,email:S.email,questions:SPQ.map(x=>plain(x.q)),audio})); save(); mark(1,'ok') }catch(e){ mark(1,'fail') } } else mark(1,'ok');
