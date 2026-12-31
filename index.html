@@ -171,7 +171,7 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:16px;line-height:1.6
 
 <script>
 {
-const KEY = 'elleader_placement_v3';
+const KEY = 'elleader_placement_v3'; const GOALS=[['general','General English (life, work or study)'],['ielts','IELTS'],['teacher','I am an English teacher']];
 const LV = ['A2','B1','B2','C1','C2'];
 const UOE = [
  ['I&rsquo;m still not used to ___ up so early for work.',['get','getting','got','have got'],1,1],
@@ -325,11 +325,11 @@ function welcome(){ secure(false); $('#tm').hidden=true;
  <div class="card o"><h2 style="color:var(--td)">${resume?'Welcome back':'Before you start'}</h2>
  ${resume?`<p class="lead">Your answers are saved, ${esc(S.name)}. Continue from where you stopped.</p><div class="row" style="margin-top:14px"><button class="btn" id="cont">Continue the test</button><button class="btn g" id="newc">Start as a new candidate</button></div>`:
  `<label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" value="${esc(S.name)}">
- <label class="f" for="em">Email (optional)</label><input type="email" id="em" autocomplete="email" value="${esc(S.email)}">
+ <label class="f" for="em">Email (optional)</label><input type="email" id="em" autocomplete="email" value="${esc(S.email)}"><label class="f" for="goal">What is your goal?</label><select id="goal" style="width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid #cfe6e4;background:#fbfefe;color:var(--ink)"><option value="">Choose one</option>${GOALS.map(g=>`<option value="${g[0]}"${S.goal===g[0]?' selected':''}>${g[1]}</option>`).join('')}</select>
  <ul class="ru"><li>Each section has its own timer.</li><li>You cannot go back to a section after you finish it.</li><li>The Listening audio plays <b>once</b>, like the real exam.</li><li>Speaking is recorded with your microphone.</li><li>Screenshots of the questions are not allowed.</li></ul>
  <button class="btn" id="go" style="margin-top:8px">Start the test</button>`}</div></div>`;
  if(resume){ $('#cont').onclick=()=>{S.stage=S.resumeFrom;delete S.resumeFrom;save();render()}; $('#newc').onclick=()=>{S=fresh();save();render()} }
- else $('#go').onclick=()=>{const n=$('#nm').value.trim(); if(!n){$('#nm').focus();$('#nm').style.borderColor='#e95e10';return} S.name=n;S.email=$('#em').value.trim();S.stage='intro';S.sec=0;save();render()};
+ else $('#go').onclick=()=>{const n=$('#nm').value.trim(); if(!n){$('#nm').focus();$('#nm').style.borderColor='#e95e10';return} const g=$('#goal').value; if(!g){$('#goal').focus();$('#goal').style.borderColor='#e95e10';return} S.goal=g;S.name=n;S.email=$('#em').value.trim();S.stage='intro';S.sec=0;save();render()};
 }
 function intro(){ secure(false); $('#tm').hidden=true; const s=SECS[S.sec];
  const d={uoe:'25 questions that get harder as you go, from B1 to C2. Choose the best answer for each gap.',read:'Three texts with 14 questions, from everyday to academic. The text stays on screen next to the questions.',listen:'Three recordings with 12 questions: a phone call, a radio interview and a short lecture. Each recording plays once. Read the questions before you press play.',write:'One IELTS Task 2 style essay. Write 130&ndash;160 words. It is marked automatically by AI using IELTS criteria.',speak:'Three short questions, one cue card and two discussion questions, like IELTS Speaking Parts 1, 2 and 3. Each question is read aloud; you answer into your microphone. Your answers are assessed automatically by AI.'}[s.id];
@@ -466,15 +466,15 @@ function score(){ const u=UOE.map((q,i)=>S.ans.uoe[i]===q[2]?1:0), r=READ.map((q
  const nu=UOE.length, nr=READ.length, nl=LQ.length;
  const obj=us/nu*20+rs/nr*15+ls/nl*15; let pct;
  if(wb!=null&&sb!=null) pct=Math.round(obj+wb/9*25+sb/9*25); else if(wb!=null) pct=Math.round((obj+wb/9*25)/75*100); else if(sb!=null) pct=Math.round((obj+sb/9*25)/75*100); else pct=Math.round(obj/50*100);
- const LEVS=[[0,'A2','3.5 &ndash; 4.0','General English (pre-IELTS) first, to build a strong B1 base'],[35,'B1','4.5 &ndash; 5.0','IELTS Foundation: skills and language for Band 5.5&ndash;6.0'],[52,'B2','5.5 &ndash; 6.0','IELTS Preparation: the main course, targeting Band 6.5'],[64,'B2+','6.0 &ndash; 6.5','IELTS Preparation: the main course, targeting Band 7.0'],[76,'C1','7.0 &ndash; 7.5','IELTS Intensive: exam strategies and full mock tests'],[90,'C1+','8.0+','Exam practice: mock tests with examiner feedback']];
+ const LEVS=[[0,'A2','3.5 &ndash; 4.0'],[35,'B1','4.5 &ndash; 5.0'],[52,'B2','5.5 &ndash; 6.0'],[64,'B2+','6.0 &ndash; 6.5'],[76,'C1','7.0 &ndash; 7.5'],[90,'C1+','8.0+']];
  let k=0; LEVS.forEach((x,j)=>{ if(pct>=x[0]) k=j });
  /* C1 and above only when the AI-marked productive skills confirm it */
  const prod=(wb!=null&&sb!=null)?Math.min(wb,sb):null; let capped=false;
  if(k>=4&&(prod==null||prod<6.5)){ k=3; capped=true } if(k===5&&prod<7.5){ k=4; capped=true }
- const cefr=LEVS[k][1], band=LEVS[k][2], course=LEVS[k][3];
+ const cefr=LEVS[k][1], band=LEVS[k][2], course=recCourse(S.goal||'ielts',k);
  let hi=-1; lev.forEach((v,k)=>{if(v>=3)hi=k}); const cons=Math.abs((hi<0?0:hi)-LV.indexOf(cefr.replace('+','')))<=1;
  return {us,rs,ls,pct,cefr,band,course,lev,cons,wb,sb,capped,prov:(wb==null||sb==null)} }
-function lvlOf(p){ return p<40?['A2','4.0']:p<60?['B1','4.5 &ndash; 5.0']:p<75?['B2','5.5 &ndash; 6.0']:p<90?['B2+','6.5 &ndash; 7.0']:['C1','7.0 &ndash; 7.5'] }
+function recCourse(goal,k){ const GE=['General English A2/A2+','General English B1/B1+','General English B2/B2+','General English C1','General English C1','General English C1'][k]; if(goal==='ielts') return k===0?GE+' first, then IELTS Preparation':'IELTS Preparation, targeting Band '+['','5.5&ndash;6.0','6.5','7.0','7.5+','8.0+'][k]; if(goal==='teacher') return k<2?GE+' first, then Advanced Grammar For Teachers':'Advanced Grammar For Teachers'; return GE } function lvlOf(p){ return p<40?['A2','4.0']:p<60?['B1','4.5 &ndash; 5.0']:p<75?['B2','5.5 &ndash; 6.0']:p<90?['B2+','6.5 &ndash; 7.0']:['C1','7.0 &ndash; 7.5'] }
 function bandLvl(b){ return b<3?'A1':b<4?'A2':b<5.5?'B1':b<7?'B2':b<8.5?'C1':'C2' }
 const OBJFB={
  uoe:['Focus on basic tenses, articles and everyday vocabulary.','Good everyday grammar. Work on perfect tenses, passives and word forms.','Solid range. Work on complex structures and precise collocations.','Strong control of advanced grammar and vocabulary.','Excellent, near-native accuracy.'],
@@ -498,7 +498,7 @@ function result(){ secure(false); $('#tm').hidden=true; speechStop(); const R=sc
   <div class="crit">${k.map((c,j)=>`<span><b>${esc(a.criteria&&a.criteria[c]!=null?a.criteria[c]:'-')}</b>${l[j]}</span>`).join('')}</div>
   <p>${esc(a.feedback||'')}</p></div>` }).join('');
  app.innerHTML=`<div class="report" id="report">
- <div class="rh"><img src="${document.querySelector('.lg img').src}" alt="EL-LEADER Training Academy"><div><span class="kick">PLACEMENT TEST REPORT</span><h2>${esc(S.name)}</h2><p>${date} &middot; IELTS Preparation</p></div></div>
+ <div class="rh"><img src="${document.querySelector('.lg img').src}" alt="EL-LEADER Training Academy"><div><span class="kick">PLACEMENT TEST REPORT</span><h2>${esc(S.name)}</h2><p>${date} &middot; ${(GOALS.find(g=>g[0]===S.goal)||GOALS[1])[1]}</p></div></div>
  <div class="rtop"><div class="ring" style="background:conic-gradient(var(--o) 0 ${deg}deg,#d7ecea ${deg}deg 360deg)"><div><b>${R.pct}</b><span>TOTAL / 100</span></div></div>
  <div class="badges"><div class="bd t"><small>OVERALL CEFR LEVEL</small><b>${R.cefr}</b></div><div class="bd"><small>ESTIMATED IELTS BAND</small><b style="font-size:22px">${R.band}</b></div>
  <div class="rec" style="grid-column:1/-1;margin-top:4px"><b>Recommended course:</b> ${R.course}.${R.prov?' <i>Provisional: Writing and Speaking are not marked yet.</i>':''}</div></div></div>
