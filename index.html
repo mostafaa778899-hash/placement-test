@@ -174,30 +174,30 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:16px;line-height:1.6
 const KEY = 'elleader_placement_v3'; const GOALS=[['general','General English (life, work or study)'],['ielts','IELTS'],['teacher','I am an English teacher']];
 const LV = ['A2','B1','B2','C1','C2'];
 const UOE = [
- ['I&rsquo;m still not used to ___ up so early for work.',['get','getting','got','have got'],1,1],
- ['He suggested ___ a taxi to the airport.',['to take','taking','us to take','that taking'],1,1],
- ['This is the village ___ my grandparents grew up.',['which','that','where','what'],2,1],
- ['You ___ have told me earlier! I could have helped you.',['must','should','would','can'],1,1],
- ['She asked me where ___.',['did I live','I lived','do I live','I was live'],1,1],
- ['By the time we arrived, the film ___.',['started','has started','had already started','was starting'],2,2],
- ['I wish I ___ more attention in class last year.',['paid','had paid','would pay','have paid'],1,2],
- ['Despite ___ hard, he failed the exam.',['he studied','of studying','studying','to study'],2,2],
+ ['I ___ here since I was a child, so I know the area really well.',['live','am living','have lived','lived'],2,1],
+ ['Could you tell me ___?',['what time does the train leave','what time the train leaves','what time leaves the train','what time is the train leaving at'],1,1],
+ ['There&rsquo;s very ___ milk left, so we need to buy some.',['few','a few','little','a little'],2,1],
+ ['If I ___ you, I&rsquo;d apologise to her before it&rsquo;s too late.',['am','was being','were','had been'],2,1],
+ ['She&rsquo;s not used to ___ in such a noisy office.',['work','working','have worked','be working'],1,1],
+ ['I&rsquo;d rather you ___ my phone without asking.',['don&rsquo;t use','didn&rsquo;t use','not use','wouldn&rsquo;t use'],1,2],
+ ['She denied ___ the money from the till.',['to take','taking','that take','to have take'],1,2],
+ ['He ___ have left already &ndash; his car isn&rsquo;t in the car park.',['must','can&rsquo;t','should','needn&rsquo;t'],0,2],
+ ['We&rsquo;d better leave now, ___ we&rsquo;ll miss the last bus.',['unless','otherwise','in case','so that'],1,2],
+ ['The company had to ___ 200 workers because of falling sales.',['lay off','lay down','lay out','lay aside'],0,2],
+ ['She was accused ___ leaking confidential data to a rival firm.',['for','of','with','about'],1,2],
  ['Neither the manager nor the employees ___ aware of the change.',['was','were','has been','is'],1,2],
- ['The meeting has been ___ until next week because of the storm.',['put off','put out','put up','put away'],0,2],
- ['It&rsquo;s high time we ___ a decision about this.',['make','made','will make','have made'],1,2],
- ['The new law had a significant impact ___ small businesses.',['in','at','on','to'],2,2],
- ['Not only ___ late, but he also forgot the documents.',['did he arrive','he arrived','he did arrive','he had arrived'],0,3],
- ['If she had accepted the job in London, she ___ much richer now.',['would be','would have been','will be','had been'],0,3],
- ['The results were ___ with those of previous studies.',['coherent','consistent','constant','coincident'],1,3],
- ['Her argument was so ___ that nobody could disagree with it.',['compulsive','competing','compelling','complying'],2,3],
- ['The fall in sales can be ___ to the rise in prices.',['attributed','contributed','blamed','caused'],0,3],
- ['No sooner ___ the house than it started to pour with rain.',['had we left','we had left','did we leave','we left'],0,3],
- ['The company is ___ to announce record profits this year.',['probable','likely','possibly','presumably'],1,3],
- ['Little ___ that the decision would change her life completely.',['did she know','she knew','she did know','knew she'],0,4],
- ['It is essential that every applicant ___ the form before Friday.',['submits','submit','will submit','has submitted'],1,4],
- ['The proposal was rejected on the ___ that it would cost too much.',['cause','grounds','reason','account'],1,4],
- ['Rarely ___ such a clear consensus among researchers on this issue.',['there has been','has there been','there was','was there being'],1,4],
- ['The new policy is likely to ___ the gap between rich and poor regions.',['widen','enlarge','grow','raise'],0,4],
+ ['Had I known about the roadworks, I ___ a different route.',['would take','would have taken','had taken','will have taken'],1,3],
+ ['Under no circumstances ___ the fire doors be left open.',['should','you should','must you','it should'],0,3],
+ ['It was not ___ I read the full report that I understood the problem.',['when','until','since','before'],1,3],
+ ['The new manager is remarkably ___: setbacks never seem to get her down.',['resilient','reluctant','resentful','relentless'],0,3],
+ ['The government has come ___ heavy criticism over the new tax.',['in for','up with','down on','round to'],0,3],
+ ['His comments were ___ to the discussion; they had nothing to do with the topic.',['irrelevant','irreverent','irreparable','irresistible'],0,3],
+ ['The fall in sales can largely be ___ to the rise in prices.',['attributed','contributed','blamed','caused'],0,3],
+ ['So ___ the demand that tickets sold out within minutes.',['great was','was great','great it was','greatly was'],0,4],
+ ['The scandal dealt a severe ___ to the company&rsquo;s reputation.',['blow','hit','strike','knock'],0,4],
+ ['The report ___ the urgent need for reform in the sector.',['underlines','undermines','underlies','undertakes'],0,4],
+ ['I&rsquo;d sooner he ___ me the truth from the start.',['told','had told','has told','would tell'],1,4],
+ ['The plan, ___ merits are obvious, still faces strong opposition.',['which','whose','whom','that its'],1,4],
  ['Were the plan ___, thousands of jobs would be lost.',['approve','to be approved','approving','been approved'],1,4]
 ];
 const TXT_A = {t:'Text A &middot; The Four-Day Week',p:['When a number of companies in several countries trialled a four-day working week, with no reduction in pay, the results surprised even some of the organisers. Most firms reported that productivity stayed the same or rose slightly, while staff took fewer days off sick.','Critics, however, point out that the trials involved mainly office-based businesses that had volunteered to take part, and were therefore likely to be enthusiastic about the idea. Whether the same benefits would appear in hospitals, schools or factories, where work cannot simply be done faster, remains unclear.','Nevertheless, the majority of participating companies chose to keep the shorter week after the trial ended, and a few have since reduced hours even further.']};
@@ -226,16 +226,13 @@ const L1 = [
  {s:'B',t:'Good morning, Westbridge Language School. Tom speaking. How can I help?',r:1,p:1.05,g:350},
  {s:'A',t:'Oh, hi! I&rsquo;m calling about your English courses. I&rsquo;d like to book a place, if that&rsquo;s possible?',r:1.02,p:1.12,g:350},
  {s:'B',t:'Of course. Could I take your surname first?',r:1,p:1,g:300},
- {s:'A',t:'Yes, it&rsquo;s Kemp. K, E, M, P.',r:.85,p:1.05,g:400},
- {s:'B',t:'Lovely, thanks. And which course are you interested in? We&rsquo;ve got a morning course and an evening course.',r:1,p:1.02,g:300},
- {s:'A',t:'Hmm, well, I work during the day, so the morning one&rsquo;s no good for me, really. The evening course, please.',r:1,p:1.08,g:350},
- {s:'B',t:'Right. The evening course. Now, the next one starts on the seventh of March. Oh, sorry, no, my mistake. That one&rsquo;s full. The next one starts on the fourteenth of March.',r:1,p:1,g:350},
+ {s:'A',t:'Yes, it&rsquo;s Whitcombe. W, H, I, T, C, O, M, B, E.',r:.85,p:1.05,g:400},
+ {s:'B',t:'Lovely, thanks. And which course are you interested in? We&rsquo;ve got a morning course, an evening course and one on Saturdays.',r:1,p:1.02,g:300},
+ {s:'A',t:'Well, I was going to do the evening one, but I often finish work late, so actually, the Saturday course would suit me better.',r:1,p:1.08,g:350},
+ {s:'B',t:'Right, Saturdays then. Now, the next one starts on the seventh of March. Oh, sorry, no, my mistake. That one&rsquo;s full. The next one starts on the fourteenth of March.',r:1,p:1,g:350},
  {s:'A',t:'The fourteenth. Perfect, that works.',r:1,p:1.12,g:300},
- {s:'B',t:'Great. And classes are on Mondays and Thursdays.',r:1,p:1,g:250},
- {s:'A',t:'Oh, really? I thought they were on Tuesdays.',r:1.02,p:1.2,g:250},
- {s:'B',t:'They used to be, but we changed them this year. So, Mondays and Thursdays.',r:1,p:1,g:300},
- {s:'A',t:'Okay, no problem. And how much does it cost?',r:1,p:1.08,g:300},
- {s:'B',t:'It was two hundred and fifty pounds, but there&rsquo;s a special offer this month, so it&rsquo;s two hundred and fifteen pounds.',r:.97,p:1,g:300},
+ {s:'A',t:'And how much does it cost?',r:1,p:1.08,g:300},
+ {s:'B',t:'It&rsquo;s normally two hundred and fifty pounds, but there&rsquo;s a special offer this month, so it comes down to two hundred and fifteen. And that includes the books.',r:.97,p:1,g:300},
  {s:'A',t:'Two hundred and fifteen. Brilliant! Thank you so much.',r:1,p:1.18,g:200}
 ];
 const L3 = [
@@ -253,23 +250,23 @@ const L2 = [
  {s:'A',t:'Mm-hm. So it&rsquo;s a mood problem, not a time problem?',r:1,p:1.15,g:300},
  {s:'B',t:'Exactly. In fact, in one of our studies, giving people more time didn&rsquo;t help at all. What helped was making the first step very small. Instead of &ldquo;write the essay&rdquo;, the goal becomes &ldquo;write one sentence&rdquo;.',r:.98,p:1,g:300},
  {s:'A',t:'Oh, I like that! And what about phones? Are they to blame?',r:1.03,p:1.18,g:300},
- {s:'B',t:'Partly. Phones don&rsquo;t cause procrastination, but they make it much easier. The simplest solution is surprisingly effective: put the phone in another room.',r:.98,p:.98,g:300},
+ {s:'B',t:'Partly. Phones don&rsquo;t cause procrastination, but they make it much easier. And switching them to silent isn&rsquo;t enough. The simplest solution is surprisingly effective: put the phone in another room.',r:.98,p:.98,g:300},
  {s:'A',t:'Really? That&rsquo;s all?',r:1,p:1.22,g:250},
- {s:'B',t:'That&rsquo;s the first step, yes. And finally, be kind to yourself. People who forgive themselves for procrastinating actually procrastinate less the next time.',r:.97,p:1,g:200}
+ {s:'B',t:'That&rsquo;s the first step, yes. And finally, be kind to yourself. A lot of people believe that feeling guilty will push them to work harder, but it does the opposite. People who forgive themselves for procrastinating actually procrastinate less the next time.',r:.97,p:1,g:200}
 ];
 const LQ = [
- {k:'g',l:'Surname',a:['kemp']},
- {k:'g',l:'Course chosen',suf:'course',a:['evening']},
+ {k:'g',l:'Surname',a:['whitcombe']},
+ {k:'g',l:'Course chosen',suf:'course',a:['saturday','saturdays','the saturday']},
  {k:'g',l:'Start date',pre:'March',a:['14','14th','fourteenth','the 14th']},
- {k:'g',l:'Cost',pre:'&pound;',a:['215','215.00','two hundred and fifteen']},
- {k:'m',s:'According to Dr Hart, people mainly procrastinate because&hellip;',o:['they are lazy.','they want to avoid bad feelings.','they do not have enough time.','their tasks are too easy.'],a:1},
- {k:'m',s:'In his study, what helped people most?',o:['having more time','working in groups','making the first step very small','setting a strict deadline'],a:2},
- {k:'m',s:'What does he say about phones?',o:['They are the main cause of procrastination.','They make procrastination easier.','They help people organise their work.','They have no effect at all.'],a:1},
- {k:'m',s:'People who forgive themselves for procrastinating&hellip;',o:['procrastinate more often.','feel more anxious.','work more slowly.','procrastinate less later.'],a:3},
- {k:'g',l:'Main cause of the extra heat',pre:'the',suf:'used in roads and buildings',a:['materials','material','building materials']},
- {k:'g',l:'Cheapest solution',pre:'painting roofs and roads',a:['white']},
- {k:'g',l:'Fall in surface temperature (Los Angeles)',pre:'about',suf:'degrees',a:['10','ten']},
- {k:'g',l:'Group helped most by Paris &ldquo;cool islands&rdquo;',pre:'the',a:['elderly','old','elderly people','old people','older people']}
+ {k:'g',l:'Cost (books included)',pre:'&pound;',a:['215','215.00','two hundred and fifteen']},
+ {k:'m',s:'What is Dr Hart&rsquo;s view of the idea that people who procrastinate are lazy?',o:['It is partly true.','It is seldom accurate.','It mainly applies to young people.','His research supports it.'],a:1},
+ {k:'m',s:'According to his study, what was most effective?',o:['giving people extra time','reducing the size of the initial task','setting a clear deadline','working alongside other people'],a:1},
+ {k:'m',s:'What does he recommend doing with phones?',o:['switching them to silent mode','turning them off completely','keeping them physically away from where you work','using apps that block distractions'],a:2},
+ {k:'m',s:'What does he say about feeling guilty?',o:['It motivates most people to work harder.','It tends to make the problem worse.','It mostly affects anxious people.','It disappears when tasks are small.'],a:1},
+ {k:'g',l:'Biggest factor behind the extra heat',pre:'the',suf:'used in construction',a:['materials','material','building materials']},
+ {k:'g',l:'Cheapest solution',pre:'making roofs and roads',a:['white']},
+ {k:'g',l:'Reliable figure for the fall in surface temperature',pre:'about',suf:'degrees',a:['10','ten']},
+ {k:'g',l:'Group that benefits most from Paris &ldquo;cool islands&rdquo;',pre:'the',a:['elderly','old','elderly people','old people','older people']}
 ];
 const WTASK = 'Some people believe that the main purpose of university is to prepare students for employment. Others think that universities should focus on knowledge for its own sake. Discuss both views and give your own opinion.';
 const SECS = [
@@ -417,7 +414,7 @@ async function getMic(){ if(stream&&stream.active)return stream; stream=await na
 function mime(){ const c=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']; return (window.MediaRecorder&&c.find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)))||'' }
 function stopRec(){ clearInterval(spTimer); try{ if(rec&&rec.state!=='inactive') rec.stop() }catch(e){} }
 function say(t){ return new Promise(res=>{ if(!('speechSynthesis' in window))return res(); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain(t)); const v=vN||vB||vA; if(v){u.voice=v;u.lang=v.lang} u.rate=.95; u.pitch=1; u.onend=res; u.onerror=res; speechSynthesis.speak(u); setTimeout(res,20000) }) }
-function speakSec(){ const i=S.page, q=SPQ[i];
+function speakSec(){ const i=S.page, q=SPQ[i]; if(i===0&&!S.wAI) markWriting().catch(()=>{});
  if(i>=SPQ.length){ return finishSec() }
  app.innerHTML=`<div class="qh"><div><span class="kick">SECTION 5 &middot; SPEAKING</span><h2>${q.card?'Part 2 &middot; Cue card':q.p3?'Part 3 &middot; Discussion '+(i-3)+' of 2':'Part 1 &middot; Question '+(i+1)+' of 3'}</h2><p>${q.card?`You have ${q.prep} seconds to prepare, then speak for 1&ndash;1.5 minutes.`:q.p3?'Give a full answer: your opinion, a reason and an example (about 40 seconds).':'Answer in 2&ndash;3 sentences (about 20&ndash;30 seconds).'}</p></div></div>
  <div class="card" style="max-width:760px;margin:auto;text-align:center"><p style="font-size:${q.card?'19':'22'}px;font-weight:700;color:var(--td);line-height:1.45">${q.card?q.q.replace('You should say:','<br><span style=\'font-weight:600;color:var(--mut);font-size:16px\'>You should say:</span>').replace(/, (why|how|and explain)/g,'<br>&middot; $1').replace('say: what','say:<br>&middot; what'):q.q}</p>
@@ -429,24 +426,35 @@ function speakSec(){ const i=S.page, q=SPQ[i];
  const record=async()=>{ try{ await getMic() }catch(e){ ps.textContent='Microphone not available'; return }
   chunks=[]; const m=mime(); rec=new MediaRecorder(stream,m?{mimeType:m}:undefined);
   rec.ondataavailable=e=>{ if(e.data&&e.data.size)chunks.push(e.data) };
-  rec.onstop=()=>{ REC[i]=new Blob(chunks,{type:rec.mimeType||m||'audio/webm'}); IDB.put(i,REC[i]); pl.classList.remove('playing'); next() };
+  rec.onstop=()=>{ REC[i]=new Blob(chunks,{type:rec.mimeType||m||'audio/webm'}); IDB.put(i,REC[i]); markAnswer(i).catch(()=>{}); pl.classList.remove('playing'); next() };
   rec.start(); pl.classList.add('playing'); dn.disabled=false; count(q.sec,'Recording&hellip; speak now'.replace('&hellip;','…'),()=>stopRec()) };
  dn.onclick=()=>{ dn.disabled=true; stopRec() };
  (async()=>{ await say(q.card?'Now, part two. I am going to give you a topic. '+q.q+' You have '+q.prep+' seconds to prepare.':(q.p3&&i===4?'Now, part three. ':'')+q.q);
    if(q.card){ count(q.prep,'Prepare your answer',()=>{ say('All right. Please start speaking now.').then(record) }) } else record(); })();
 }
 function b64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=rej; r.readAsDataURL(blob) }) }
-async function post(body){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}); const j=await r.json(); if(!j.ok)throw new Error(j.error||'failed'); return j }
+async function post(body,ms){ const c=new AbortController(), t=setTimeout(()=>c.abort(),ms||150000); try{ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal}); const j=await r.json(); if(!j.ok)throw new Error(j.error||'failed'); return j } finally{ clearTimeout(t) } }
+/* ---------- background marking: writing is marked during Speaking, each spoken answer right after it is recorded ---------- */
+let BG={w:null,sp:{}};
+function markWriting(){ if(S.wAI) return Promise.resolve(S.wAI); if(!BG.w) BG.w=post({action:'writing',name:S.name,email:S.email,task:plain(WTASK),text:S.write||'',len:'130-160',min:130}).then(o=>{S.wAI=o;save();return o}).catch(e=>{BG.w=null;throw e}); return BG.w }
+let SPQUEUE=Promise.resolve();
+function markAnswer(i){ S.spAI=S.spAI||[]; if(S.spAI[i]) return Promise.resolve(S.spAI[i]); if(BG.sp[i]) return BG.sp[i];
+ BG.sp[i]=(SPQUEUE=SPQUEUE.catch(()=>{}).then(async()=>{ const b=REC[i]||(await IDB.all())[i]; if(!b) throw new Error('no audio'); const o=await post({action:'speaking',name:S.name,email:S.email,part:i,questions:[plain(SPQ[i].q)],audio:[{mime:(b.type||'audio/webm').split(';')[0],data:await b64(b)}]},120000); S.spAI[i]=o; save(); return o })).catch(e=>{ delete BG.sp[i]; throw e }); return BG.sp[i] }
+function combineSpeaking(){ const a=(S.spAI||[]).map((o,i)=>o?{o,w:SPQ[i].card?2:1,i}:null).filter(Boolean); if(!a.length) return null; const W=a.reduce((x,y)=>x+y.w,0); const avg=f=>a.reduce((x,y)=>x+(Number(f(y.o))||0)*y.w,0)/W;
+ const cr={}; ['FC','LR','GRA','P'].forEach(k=>cr[k]=Math.round(avg(o=>(o.criteria||{})[k]))); const band=Math.round(avg(o=>o.band)*2)/2;
+ const best=a.slice().sort((x,y)=>y.w-x.w)[0].o; return {ok:true,band,cefr:bandLvl(band),criteria:cr,feedback:best.feedback||'',transcript:a.map(y=>'Q'+(y.i+1)+': '+(y.o.transcript||'')).join('\n'),audioUrl:(a.find(y=>y.o.audioUrl)||{o:{}}).o.audioUrl||'',answers:a.length} }
 async function assess(){ secure(false); $('#tm').hidden=true; try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
  const steps=['Marking your writing','Marking your speaking','Preparing your report'];
- app.innerHTML=`<div class="card" style="max-width:640px;margin:auto;text-align:center"><span class="kick">ALMOST DONE</span><h1 class="big" style="font-size:34px">Preparing your result</h1><p class="lead" style="margin:auto">The AI examiner is marking your writing and speaking. This takes about 30&ndash;60 seconds. Please keep this page open.</p>
+ app.innerHTML=`<div class="card" style="max-width:640px;margin:auto;text-align:center"><span class="kick">ALMOST DONE</span><h1 class="big" style="font-size:34px">Preparing your result</h1><p class="lead" style="margin:auto">The AI examiner is finishing the marking of your writing and speaking. This usually takes less than a minute. Please keep this page open.</p>
  <div style="text-align:left;max-width:360px;margin:20px auto">${steps.map((t,k)=>`<p id="as${k}" style="font-weight:600;color:var(--mut);margin:10px 0">&#9675; ${t}</p>`).join('')}</div></div>`;
  const mark=(k,st)=>{ const e=$('#as'+k); if(e){ e.innerHTML=(st==='ok'?'&#10003; ':st==='run'?'&#9203; ':'&#9888; ')+steps[k]+(st==='fail'?' (will retry)':''); e.style.color=st==='ok'?'#0a8a66':st==='run'?'#e95e10':'#b26a0a' } };
  const tryTwice=async f=>{ const waits=[4000,15000]; for(let k=0;;k++){ try{ return await f() }catch(e){ if(k>=waits.length) throw e; await new Promise(r=>setTimeout(r,waits[k])) } } };
- if(!S.wAI){ mark(0,'run'); try{ S.wAI=await tryTwice(()=>post({action:'writing',name:S.name,email:S.email,task:plain(WTASK),text:S.write,len:'130-160',min:130})); save(); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
- if(!S.sAI){ mark(1,'run'); try{ if(!REC.some(Boolean)) REC=await IDB.all(); const audio=[]; for(const b of REC){ audio.push(b?{mime:(b.type||'audio/webm').split(';')[0],data:await b64(b)}:null) }
-   if(!audio.some(Boolean)) throw new Error('no audio');
-   S.sAI=await tryTwice(()=>post({action:'speaking',name:S.name,email:S.email,questions:SPQ.map(x=>plain(x.q)),audio})); save(); mark(1,'ok') }catch(e){ mark(1,'fail') } } else mark(1,'ok');
+ if(!S.wAI){ mark(0,'run'); try{ await tryTwice(()=>markWriting()); mark(0,'ok') }catch(e){ mark(0,'fail') } } else mark(0,'ok');
+ if(!S.sAI){ mark(1,'run'); try{ if(!REC.some(Boolean)) REC=await IDB.all(); const idx=SPQ.map((_,k)=>k).filter(k=>REC[k]);
+   if(!idx.length) throw new Error('no audio');
+   await Promise.allSettled(idx.map(k=>markAnswer(k).catch(()=>new Promise(r=>setTimeout(r,3000)).then(()=>markAnswer(k)))));
+   const c=combineSpeaking(); if(!c||c.answers<Math.min(3,idx.length)) throw new Error('not enough answers marked');
+   S.sAI=c; save(); mark(1,'ok') }catch(e){ mark(1,'fail') } } else mark(1,'ok');
  mark(2,'ok'); S.done=true; S.stage='result'; save(); saveSheet();
  setTimeout(render,700);
 }
